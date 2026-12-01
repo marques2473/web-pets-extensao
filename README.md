@@ -1,5 +1,5 @@
 # web-pets-extensao
-Repo para trabalho de extensão sobre uma rede de registro e resgate de pets.
+Repo do Front-End para uma rede de registro para resgate de pets. Desenvolvimento de Plataformas WEB, Unifor. Trabalho extensionista.
 ## Objetivos
 ### Objetivos Gerais 
 Nosso site visa ajudar amantes de animais, pessoas que resgatam ou acham animais perdidos, mas não podem ficar com eles ou querem ajudar o dono a reencontrar seu animal.

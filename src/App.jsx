@@ -42,6 +42,11 @@ function App() {
                   <p>Tela de cadastro</p>
                </button>
             </Link>
+            <Link to={"/perfil"}>
+               <button type="button" className="counter">
+                  <p>Perfil do usuário</p>
+               </button>
+            </Link>
 
             <button
                type="button"

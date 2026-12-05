@@ -8,6 +8,9 @@ function Login() {
    const [password, setPassword] = useState("");
    const navigate = useNavigate();
 
+   // handleLogin é um "semi" controlador, que basicamente faz uma chamada ao back-end com o email e a senha q a pessoa colocou,
+   // e pega os dados retornados do back-end e salva eles pra poder usar o token 
+   // nota: o token será usado no middleware de todas as outras chamadas ao back-end que não forem login ou cadastro
    const handleLogin = async (e) => {
       try {
          const response = await fetch("http://127.0.0.1:3000/auth/login", {

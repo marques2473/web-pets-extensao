@@ -1,1 +1,26 @@
-/* usar flexbox pra distribuir os elementos */
+/* PROVISÓRIO */
+
+#header {
+   display: flex;
+   align-items: center;
+
+   background-color: var(--accent-bg);
+   border-bottom: 1px solid var(--accent-bg);
+
+   padding: 0 1rem 0 1rem;
+   gap: 1rem;
+
+   @media (max-height: 4rem) {
+      padding: 1rem;
+   }
+}
+
+#search {
+   display: flex;
+   flex-grow: 1;
+
+   background-color: var(--bg);
+   border-radius: 64px;
+
+   padding: 0.5rem 1rem 0.5rem 1rem;
+}

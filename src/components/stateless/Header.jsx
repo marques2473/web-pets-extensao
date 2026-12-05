@@ -1,7 +1,19 @@
 // componente cosmético que vai ter os outros componentes dentro dele, como a Seachbar, ProfileIcon, etc
 
-import "../styles/Header.css"
-import ProfileIcon from "./ProfileIcon"
-import SearchBar from "./Searchbar"
+import { Link } from "react-router-dom";
+import "../styles/Header.css";
+import ProfileIcon from "./ProfileIcon";
+import SearchBar from "./Searchbar";
 
-export default function Header() {}
+function Header() {
+   return (
+      <div id="header">
+         <Link to={"/"}>
+            <h1>Pets-Web</h1>
+         </Link>
+         <p id="search">Search Fica Aqui / Header provisório</p>
+      </div>
+   );
+}
+
+export default Header;

@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Route, Routes } from "react-router-dom";
 import heroImg from "./assets/hero.png";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import "./styles/App.css";
 import Header from "./components/stateless/Header";
+import CadastroPet from "./CadastroPet";
 
 function App() {
    const [count, setCount] = useState(0);
@@ -32,6 +33,12 @@ function App() {
                </p>
             </div>
 
+            <Link to={"/cadastroPet"}>
+               <button type="button" className="counter">
+                  <p>Tela de cadastro de pet</p>
+               </button>
+            </Link>
+           
             <Link to={"/login"}>
                <button type="button" className="counter">
                   <p>Tela de login</p>
@@ -42,22 +49,6 @@ function App() {
                   <p>Tela de cadastro</p>
                </button>
             </Link>
-
-            <button
-               type="button"
-               className="counter"
-               onClick={() => window.alert(localStorage.getItem("token_secao"))}
-            >
-               get token_secao
-            </button>
-
-            <button
-               type="button"
-               className="counter"
-               onClick={() => window.alert(localStorage.getItem("user"))}
-            >
-               get user
-            </button>
 
             <button
                type="button"

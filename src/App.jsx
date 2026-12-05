@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, Route, Routes } from "react-router-dom";
+import { Link } from "react-router-dom";
 import heroImg from "./assets/hero.png";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
@@ -42,6 +42,22 @@ function App() {
                   <p>Tela de cadastro</p>
                </button>
             </Link>
+
+            <button
+               type="button"
+               className="counter"
+               onClick={() => window.alert(localStorage.getItem("token_secao"))}
+            >
+               get token_secao
+            </button>
+
+            <button
+               type="button"
+               className="counter"
+               onClick={() => window.alert(localStorage.getItem("user"))}
+            >
+               get user
+            </button>
 
             <button
                type="button"

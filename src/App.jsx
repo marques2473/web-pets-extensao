@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { getToken, getUser } from "./components/servico/getSessionServico";
 import Header from "./components/stateless/Header";
 import PetCard from "./components/stateless/PetCard";
-import postLogOut from "./components/servico/postLogOut";
 import "./styles/App.css";
 
 function App() {

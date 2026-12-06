@@ -4,6 +4,7 @@ import "./styles/index.css";
 import App from "./App.jsx";
 import Login from "./Login.jsx";
 import Cadastro from "./Cadastro.jsx";
+import CadastroPet from "./CadastroPet.jsx";
 import Perfil from "./Perfil.jsx";
 
 const root = document.getElementById("root");
@@ -14,6 +15,7 @@ ReactDOM.createRoot(root).render(
          <Route path="/" element={<App />} />
          <Route path="/login" element={<Login />} />
          <Route path="/cadastro" element={<Cadastro />} />
+         <Route path="/cadastroPet" element={<CadastroPet />} />
          <Route path="/perfil" element={<Perfil />} />
       </Routes>
    </BrowserRouter>,

@@ -1,4 +1,4 @@
-// import { especies } from "./Pets";
+import { especies } from "../servico/petsService";
 
 const SITUACOES = {
    perdido: "Perdido",
@@ -14,7 +14,7 @@ function nomeDaEspecie(pet) {
 function PetCard({ pet }) {
    return (
       <article className="pet-card">
-         {pet.fotos.length > 0 && (
+         {pet.fotos != null && pet.fotos.length > 0 && (
             <div className="pet-fotos">
                {pet.fotos.map((foto) => (
                   <img

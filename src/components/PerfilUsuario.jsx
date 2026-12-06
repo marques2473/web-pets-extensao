@@ -1,13 +1,35 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import './PerfilUsuario.css';
 import fotoPerfil from '../assets/fotoPerfil.jpg';
 
 function PerfilUsuario() {
     const [usuario, setUsuario] = useState({
-        nome: "Asa.",
-        email: "Asa.Preta@email.com",
+        nome: "Carregando...",
+        email: "Carregando...",
         foto: fotoPerfil
     });
+
+
+    useEffect(() => {
+        fetch('http://localhost:3000/api/perfil')
+            .then(response => {
+                if (!response.ok) throw new Error("Erro na rede");
+                return response.json();
+            })
+            .then(data => {
+                setUsuario(prev => ({ 
+                    ...prev, 
+                    nome: data.nome || prev.nome, 
+                    email: data.email || prev.email, 
+                    foto: data.foto || prev.foto 
+                }));
+            })
+            .catch(error => {
+                console.error('Erro ao buscar dados do perfil:', error);
+                setUsuario({ nome: "Asa.", email: "Asa.Preta@email.com", foto: fotoPerfil });
+            });
+    }, []); 
+
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [activeTab, setActiveTab] = useState("posts"); 
@@ -28,18 +50,15 @@ function PerfilUsuario() {
         confirmarSenha: "" 
     });
 
-
     const handleSalvar = (e) => {
         e.preventDefault();
         if (editForm.novaSenha || editForm.confirmarSenha) {
             if (editForm.novaSenha !== editForm.confirmarSenha) {
                 return alert("As novas senhas não coincidem! ");
             }
-            if (!editForm.senhaAtual) {
-                return alert("Por favor, digite sua senha atual! ");
-            }
             alert("Senha alterada com sucesso!");
         }
+        
         setUsuario({ ...usuario, nome: editForm.nome, email: editForm.email });
         setIsModalOpen(false);
         alert("Perfil atualizado com sucesso!");
@@ -53,16 +72,18 @@ function PerfilUsuario() {
                     <span className="logo-text">Pets Web</span>
                 </div>
                 <nav className="nav-menu">
-                    <button className={`nav-item ${activeNav === 'home' ? 'active' : ''}`} onClick={() => setActiveNav('home')}></button>
-                    <button className={`nav-item ${activeNav === 'chat' ? 'active' : ''}`} onClick={() => setActiveNav('chat')}></button>
-                    <button className={`nav-item ${activeNav === 'following' ? 'active' : ''}`} onClick={() => setActiveNav('following')}></button>
+
+                    <button className={`nav-item ${activeNav === 'home' ? 'active' : ''}`} onClick={() => setActiveNav('home')}>Home</button>
+                    <button className={`nav-item ${activeNav === 'conversa' ? 'active' : ''}`} onClick={() => setActiveNav('conversa')}>Conversa</button>
                 </nav>
             </aside>
+            
             <main className="main-content">
                 <header className="top-bar">
                     <h2>Meu Perfil</h2>
                     <input type="text" placeholder="Pesquisar..." className="search-bar" />
                 </header>
+                
                 <section className="profile-header">
                     <img src={usuario.foto} alt="Avatar" className="profile-avatar" />
                     <div className="profile-info">
@@ -73,12 +94,13 @@ function PerfilUsuario() {
                         <p className="user-email">{usuario.email}</p>
                     </div>
                 </section>
+                
                 <nav className="profile-tabs">
-                    <button className={activeTab === 'posts' ? 'active' : ''} onClick={() => setActiveTab('posts')}>posts</button>
-                    <button className={activeTab === 'historico' ? 'active' : ''} onClick={() => setActiveTab('historico')}>histórico</button>
+                    <button className={activeTab === 'posts' ? 'active' : ''} onClick={() => setActiveTab('posts')}>Post</button>
+                    <button className={activeTab === 'historico' ? 'active' : ''} onClick={() => setActiveTab('historico')}>Histórico</button>
                 </nav>
+                
                 <div className="content-grid">
-                    
                     {activeTab === 'posts' && petPosts.map(pet => (
                         <div key={pet.id} className="pet-card">
                             <img src={pet.imagem} alt={pet.nome} />
@@ -86,54 +108,32 @@ function PerfilUsuario() {
                             <p>{pet.descricao}</p>
                         </div>
                     ))}
-                    {activeTab === 'historico' && (
-                        <div className="empty-state">ainda não há histórico de navegação</div>
-                    )}
-                    {activeNav === 'conversas' && (
-                         <div className="empty-state">ainda não há conversas</div>
-                    )}
-
+                    {activeTab === 'historico' && <div className="empty-state">Não há histórico disponível</div>}
+                    {activeNav === 'conversa' && <div className="empty-state">Não há conversas disponíveis</div>}
                 </div>
             </main>
+
             {isModalOpen && (
                 <div className="modal-overlay">
                     <div className="modal-content">
-                        
                         <button className="btn-close" onClick={() => setIsModalOpen(false)}>✖</button>
                         <h2>Editar Perfil</h2>
                         <div className="avatar-edit">
                             <img src={usuario.foto} alt="Avatar" />
-                            <span>{usuario.nome.charAt(0)}</span>
+                            <span>Click para modificar o avatar</span>
                         </div>
                         <form onSubmit={handleSalvar}>
                             <label>Nome</label>
-                            <input 
-                                type="text" 
-                                value={editForm.nome} 
-                                onChange={(e) => setEditForm({...editForm, nome: e.target.value})} 
-                            />
+                            <input type="text" value={editForm.nome} onChange={(e) => setEditForm({...editForm, nome: e.target.value})} />
                             <label>Email</label>
-                            <input 
-                                type="email" 
-                                value={editForm.email} 
-                                onChange={(e) => setEditForm({...editForm, email: e.target.value})} 
-                            />
+                            <input type="email" value={editForm.email} onChange={(e) => setEditForm({...editForm, email: e.target.value})} />
                             <hr style={{ margin: '10px 0', border: '0', borderTop: '1px solid #eee' }} />
-                            <label>Trocar Senha</label>
-                            <label>Nova Senha (Nova Senha)</label>
-                            <input 
-                                type="password" 
-                                placeholder="Digite a nova senha"
-                                value={editForm.novaSenha} 
-                                onChange={(e) => setEditForm({...editForm, novaSenha: e.target.value})} 
-                            />
-                            <label>Confirmar Nova Senha (Confirmação)</label>
-                            <input 
-                                type="password" 
-                                placeholder="Confirme a nova senha"
-                                value={editForm.confirmarSenha} 
-                                onChange={(e) => setEditForm({...editForm, confirmarSenha: e.target.value})} 
-                            />
+                            
+                            <label>Nova Senha</label>
+                            <input type="password" placeholder="Digite a nova senha" value={editForm.novaSenha} onChange={(e) => setEditForm({...editForm, novaSenha: e.target.value})} />
+                            <label>Confirmar Nova Senha</label>
+                            <input type="password" placeholder="Confirme a nova senha" value={editForm.confirmarSenha} onChange={(e) => setEditForm({...editForm, confirmarSenha: e.target.value})} />
+                            
                             <div className="modal-actions">
                                 <button type="button" className="btn-cancel" onClick={() => setIsModalOpen(false)}>Cancelar</button>
                                 <button type="submit" className="btn-save">Salvar</button>

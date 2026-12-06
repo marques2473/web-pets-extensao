@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { supabase } from "./Supabase";
-import { listarPosts } from "./Pets";
-import PetCard from "./PetCard";
-import "./styles/ListaPets.css";
+import PetCard from "./stateless/PetCard";
+import "./styles/Lista.css";
 
 //Busca os posts no Supabase e mostra um card para cada um.
-// - apenasMeus: só os pets da pessoa logada (perfil)
-// - temDono:    true | false para o filtro do header (omitir = todos)
+// MeusPets: só os pets da pessoa logada (os que ela cadastrou)
+// temDono: true / false para o filtro do header
 
 function ListaPets({ MeusPets = false, temDono }) {
    const [pets, setPets] = useState(null); // null = carregando

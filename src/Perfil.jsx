@@ -1,9 +1,24 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { getUser } from "./components/servico/getSessionServico";
+import "./styles/Perfil.css";
 import fotoPerfil from "./assets/fotoPerfil.jpg";
-import "./styles/Perfil.css"
 import Header from "./components/stateless/Header";
+import { useNavigate } from "react-router-dom";
 
 function PerfilUsuario() {
+   const [user, setUser] = useState("");
+   const navigate = useNavigate();
+
+   useEffect(() => {
+      async function setUsuario() {
+         const usuario = await getUser();
+         console.log(usuario);
+         if (usuario == null) navigate("/");
+         setUser(usuario);
+      }
+      setUsuario();
+   }, []);
+
    const [usuario, setUsuario] = useState({
       nome: "Suzani Preta",
       email: "Suzani.Preta@email.com",
@@ -51,7 +66,7 @@ function PerfilUsuario() {
                   className="foto-perfil"
                />
                <h2>{usuario.nome}</h2>
-               <p>{usuario.email}</p>
+               <p>{user.email}</p>
                <button onClick={handleChange}>Editar Perfil</button>
             </div>
 

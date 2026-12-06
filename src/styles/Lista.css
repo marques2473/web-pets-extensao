@@ -1,0 +1,72 @@
+.lista-pets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1rem;
+    width: min(60rem, 100%);
+}
+
+.lista-vazia {
+    color: var(--text);
+}
+
+.pet-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.1rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background-color: var(--code-bg);
+    text-align: left;
+
+    h2 {
+        margin: 0;
+        font-size: 1.2rem;
+        color: var(--text-h);
+    }
+
+    p {
+        margin: 0;
+        font-size: 0.9rem;
+    }
+}
+
+.pet-especie {
+    color: var(--text);
+}
+
+.pet-selos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.pet-selo {
+    padding: 0.15rem 0.7rem;
+    border-radius: 64px;
+    font-size: 0.75rem;
+    color: var(--text-h);
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+}
+
+.pet-fotos {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+
+    img {
+        height: 10rem;
+        flex: 0 0 auto;
+        max-width: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+}
+
+/* página de perfil: lista começa no topo em vez de centralizada */
+#body.perfil-page {
+    justify-content: flex-start;
+    padding: 2rem 1rem 3rem;
+    box-sizing: border-box;
+}

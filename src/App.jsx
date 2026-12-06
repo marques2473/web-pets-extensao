@@ -1,10 +1,15 @@
 import { useState } from "react";
-import { Link, Route, Routes } from "react-router-dom";
+import { Link } from "react-router-dom";
 import heroImg from "./assets/hero.png";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import "./styles/App.css";
 import Header from "./components/stateless/Header";
+import getSession, {
+   getToken,
+   getUser,
+} from "./components/servico/getSessionServico";
+import postLogOut from "./components/servico/postLogOut";
 
 function App() {
    const [botaoCarregando, setBotaoCarregando] = useState(false);
@@ -58,12 +63,6 @@ function App() {
                </p>
             </div>
 
-            <Link to={"/cadastroPet"}>
-               <button type="button" className="counter">
-                  <p>Tela de cadastro de pet</p>
-               </button>
-            </Link>
-           
             <Link to={"/login"}>
                <button type="button" className="counter">
                   <p>Tela de login</p>
@@ -83,6 +82,26 @@ function App() {
             <button
                type="button"
                className="counter"
+               onClick={() => printToken()}
+               disabled={botaoCarregando}
+            >
+               print e alert session_token
+            </button>
+
+            <button
+               type="button"
+               className="counter"
+               onClick={() => printUser()}
+               disabled={botaoCarregando}
+            >
+               print e alert session.user
+            </button>
+
+            <button
+               type="button"
+               className="counter"
+               onClick={() => logOut()}
+               disabled={botaoCarregando}
             >
                Log Out
             </button>

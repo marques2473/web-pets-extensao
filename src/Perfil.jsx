@@ -83,7 +83,7 @@ function PerfilUsuario() {
                      }}
                   />
                </div>
-               <h2 onClick={() => console.log(editandoPerfil)}>
+               <h2>
                   {usuario.nome}
                </h2>
                <p>{user.email}</p>

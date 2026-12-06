@@ -38,7 +38,7 @@ function App() {
    return (
       <>
          <Header />
-         {/* <PetCard></PetCard> */}
+         {/* <PetCard pet={}></PetCard> */}
          <section id="center">
             {/* <Link to={"/login"}>
                <button type="button" className="counter">

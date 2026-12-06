@@ -31,22 +31,22 @@ function Header() {
 
    return (
       <div id="header">
-         <Link to={"/"} style={{ textDecoration: "none" }}>
+         <Link to={"/"} style={{ color: "red", textDecoration: "underline wavy green" }}>
             <h1>Pets-Web</h1>
          </Link>
          <p id="search">Search Fica Aqui / Header provisório</p>
          <button id="pfpButton">
             <PfpDropDown>
-               <DropDownElement className="ddElements" onClick={handlePerfil}>
+               <DropDownElement className="ddElement" onClick={handlePerfil}>
                   <h2>Meu Perfil</h2>
                </DropDownElement>
-               <DropDownElement className="ddElements" onClick={handleLogin}>
+               <DropDownElement className="ddElement" onClick={handleLogin} style={{display:"none"}}>
                   <h2>Login</h2>
                </DropDownElement>
-               <DropDownElement className="ddElements" onClick={handleCadastro}>
+               <DropDownElement className="ddElement" onClick={handleCadastro}>
                   <h2>Cadastrar</h2>
                </DropDownElement>
-               <DropDownElement className="ddElements" onClick={handleLogOut}>
+               <DropDownElement className="ddElement" onClick={handleLogOut}>
                   <h2 style={{ color: "#f00" }}>Log Out</h2>
                </DropDownElement>
             </PfpDropDown>

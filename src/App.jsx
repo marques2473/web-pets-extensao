@@ -5,10 +5,35 @@ import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import "./styles/App.css";
 import Header from "./components/stateless/Header";
-import CadastroPet from "./CadastroPet";
 
 function App() {
-   const [count, setCount] = useState(0);
+   const [botaoCarregando, setBotaoCarregando] = useState(false);
+
+   const logOut = async () => {
+      setBotaoCarregando(true);
+      await postLogOut();
+      setBotaoCarregando(false);
+   };
+
+   const printToken = async () => {
+      setBotaoCarregando(true);
+      const token = await getToken();
+      setBotaoCarregando(false);
+      if (token) {
+         console.log(token);
+         window.alert(token);
+      }
+   };
+
+   const printUser = async () => {
+      setBotaoCarregando(true);
+      const user = await getUser();
+      setBotaoCarregando(false);
+      if (user) {
+         console.log(user);
+         window.alert(JSON.stringify(user));
+      }
+   };
 
    return (
       <>
@@ -49,13 +74,17 @@ function App() {
                   <p>Tela de cadastro</p>
                </button>
             </Link>
+            <Link to={"/perfil"}>
+               <button type="button" className="counter">
+                  <p>Perfil do usuário</p>
+               </button>
+            </Link>
 
             <button
                type="button"
                className="counter"
-               onClick={() => setCount((count) => count + 1)}
             >
-               Count is {count}
+               Log Out
             </button>
          </section>
 

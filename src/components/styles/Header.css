@@ -3,9 +3,11 @@
 #header {
    display: flex;
    align-items: center;
+   top: 0;
+   position: sticky;
 
-   background-color: var(--accent-bg);
-   border-bottom: 1px solid var(--accent-bg);
+   background-color: rgb(48, 40, 63);
+   border-bottom: 1px solid var(--border);
 
    padding: 0 1rem 0 1rem;
    gap: 1rem;

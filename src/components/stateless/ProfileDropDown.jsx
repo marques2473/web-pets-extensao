@@ -13,14 +13,14 @@ function PfpDropDown(props) {
       }
    }
    return (
-      <>
-         <div onClick={() => handleClick()}>
+      <button id="pfpButton">
+         <div id="headerPfp" onClick={() => handleClick()}>
             <HeaderPfp />
          </div>
-         <div id={(display != "none") ? "pfpDropDown" : ""}>
+         <div id={display != "none" ? "pfpDropDown" : ""}>
             <div style={{ display: display }}>{props.children}</div>
          </div>
-      </>
+      </button>
    );
 }
 

@@ -8,6 +8,7 @@ import postLogOut from "../servico/postLogOut";
 function Header() {
    const [botaoCarregando, setBotaoCarregando] = useState(false);
    const navigate = useNavigate();
+   const [loggedIn, setLoggedIn] = useState("");
 
    const handleLogin = () => {
       if (botaoCarregando) return;
@@ -31,26 +32,31 @@ function Header() {
 
    return (
       <div id="header">
-         <Link to={"/"} style={{ color: "red", textDecoration: "underline wavy green" }}>
+         <Link
+            to={"/"}
+            style={{ color: "red", textDecoration: "underline wavy green" }}
+         >
             <h1>Pets-Web</h1>
          </Link>
-         <p id="search">Search Fica Aqui / Header provisório</p>
-         <button id="pfpButton">
-            <PfpDropDown>
-               <DropDownElement className="ddElement" onClick={handlePerfil}>
-                  <h2>Meu Perfil</h2>
-               </DropDownElement>
-               <DropDownElement className="ddElement" onClick={handleLogin} style={{display:"none"}}>
-                  <h2>Login</h2>
-               </DropDownElement>
-               <DropDownElement className="ddElement" onClick={handleCadastro}>
-                  <h2>Cadastrar</h2>
-               </DropDownElement>
-               <DropDownElement className="ddElement" onClick={handleLogOut}>
-                  <h2 style={{ color: "#f00" }}>Log Out</h2>
-               </DropDownElement>
-            </PfpDropDown>
-         </button>
+         <p id="search">Search Fica Aqui, placeholder</p>
+         <PfpDropDown>
+            <DropDownElement className="ddElement" onClick={handlePerfil}>
+               <h2>Meu Perfil</h2>
+            </DropDownElement>
+            <DropDownElement
+               className="ddElement"
+               onClick={handleLogin}
+               style={{ display: "none" }}
+            >
+               <h2>Login</h2>
+            </DropDownElement>
+            <DropDownElement className="ddElement" onClick={handleCadastro}>
+               <h2>Cadastrar</h2>
+            </DropDownElement>
+            <DropDownElement className="ddElement" onClick={handleLogOut}>
+               <h2 style={{ color: "#f00" }}>Log Out</h2>
+            </DropDownElement>
+         </PfpDropDown>
       </div>
    );
 }

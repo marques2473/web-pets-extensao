@@ -5,9 +5,40 @@ import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import "./styles/App.css";
 import Header from "./components/stateless/Header";
+import getSession, {
+   getToken,
+   getUser,
+} from "./components/servico/getSessionServico";
+import postLogOut from "./components/servico/postLogOut";
 
 function App() {
-   const [count, setCount] = useState(0);
+   const [botaoCarregando, setBotaoCarregando] = useState(false);
+
+   const logOut = async () => {
+      setBotaoCarregando(true);
+      await postLogOut();
+      setBotaoCarregando(false);
+   };
+
+   const printToken = async () => {
+      setBotaoCarregando(true);
+      const token = await getToken();
+      setBotaoCarregando(false);
+      if (token) {
+         console.log(token);
+         window.alert(token);
+      }
+   };
+
+   const printUser = async () => {
+      setBotaoCarregando(true);
+      const user = await getUser();
+      setBotaoCarregando(false);
+      if (user) {
+         console.log(user);
+         window.alert(JSON.stringify(user));
+      }
+   };
 
    return (
       <>
@@ -51,25 +82,28 @@ function App() {
             <button
                type="button"
                className="counter"
-               onClick={() => window.alert(localStorage.getItem("token_secao"))}
+               onClick={() => printToken()}
+               disabled={botaoCarregando}
             >
-               get token_secao
+               print e alert session_token
             </button>
 
             <button
                type="button"
                className="counter"
-               onClick={() => window.alert(localStorage.getItem("user"))}
+               onClick={() => printUser()}
+               disabled={botaoCarregando}
             >
-               get user
+               print e alert session.user
             </button>
 
             <button
                type="button"
                className="counter"
-               onClick={() => setCount((count) => count + 1)}
+               onClick={() => logOut()}
+               disabled={botaoCarregando}
             >
-               Count is {count}
+               Log Out
             </button>
          </section>
 

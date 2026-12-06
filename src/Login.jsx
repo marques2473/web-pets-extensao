@@ -36,7 +36,7 @@ function Login() {
          console.log("user:");
          console.log(JSON.stringify(data.user));
 
-         window.alert("Login realizado com sucesso");
+         window.alert(data.message);
          navigate("/");
       } catch (err) {
          console.log("#!#!#! ERRO");

@@ -34,7 +34,7 @@ function Cadastro() {
          console.log("user:");
          console.log(JSON.stringify(data.user));
 
-         window.alert("cadastro realizado com sucesso");
+         window.alert(data.message);
          navigate("/");
       } catch (err) {
          console.log("#!#!#! ERRO");

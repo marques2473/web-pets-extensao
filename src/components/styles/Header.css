@@ -1,19 +1,20 @@
-/* PROVISÓRIO */
-
 #header {
    display: flex;
    align-items: center;
    top: 0;
    position: sticky;
 
-   background-color: rgb(48, 40, 63);
+   background-color: var(--accent-bg-static);
    border-bottom: 1px solid var(--border);
 
    padding: 0 1rem 0 1rem;
    gap: 1rem;
 
-   @media (max-height: 4rem) {
-      padding: 1rem;
+   max-height: 5rem;
+   height: 4.5rem;
+
+   h1 {
+      font-family: Aclonica;
    }
 }
 
@@ -25,4 +26,28 @@
    border-radius: 64px;
 
    padding: 0.5rem 1rem 0.5rem 1rem;
+
+   &:active {
+      border: 1px solid var(--border);
+   }
+}
+
+.ddElement {
+   display: flex;
+   flex-direction: column;
+   width: max-content;
+
+   padding: 0 1.8rem 0 1.8rem;
+   line-height: 12px;
+
+   color: var(--text);
+
+   &:hover {
+      color: red;
+      text-decoration: underline wavy green;
+   }
+}
+
+.displayHide {
+   display: none;
 }

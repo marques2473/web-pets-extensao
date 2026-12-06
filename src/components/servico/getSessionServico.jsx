@@ -6,6 +6,7 @@ const getToken = async () => {
 const getUser = async () => {
    const session = await getSession();
    if (session) return session.user;
+   else return null;
 };
 
 const getSession = async () => {
@@ -25,8 +26,8 @@ const getSession = async () => {
       }
 
       if (data.data.session == null) {
-         console.log("faça login primeiro");
-         window.alert("faça login primeiro");
+         console.log("Não há seção, faça Login primeiro");
+         // window.alert("Não há seção, faça Login primeiro");
          return null;
       }
 

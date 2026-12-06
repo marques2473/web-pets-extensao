@@ -3,6 +3,8 @@ import { getToken } from "./getSessionServico";
 const postLogOut = async () => {
    const token = await getToken();
    if (!token) {
+      console.log("Falha LogOut, sem token de seção")
+      window.alert("Faça Login primeiro")
       return null;
    }
 

@@ -1,4 +1,4 @@
-import { especies } from "./Pets";
+// import { especies } from "./Pets";
 
 const SITUACOES = {
    perdido: "Perdido",

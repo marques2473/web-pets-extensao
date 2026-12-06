@@ -1,6 +1,9 @@
 @font-face {
    font-family: Inter;
    src: url(../assets/inter-variable.ttf);
+
+   font-family: Aclonica;
+   src: url(../assets/Aclonica-Regular.ttf);
 }
 
 :root {
@@ -11,8 +14,9 @@
    --code-bg: #f4f3ec;
    --accent: #aa3bff;
    --accent-bg: rgba(170, 59, 255, 0.1);
+   --accent-bg-static: rgb(246, 235, 255); 
    --accent-border: rgba(170, 59, 255, 0.5);
-   --social-bg: rgba(244, 243, 236, 0.5);
+   --social-bg: rgba(243, 243, 243, 0.5);
    --shadow:
       rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
@@ -44,6 +48,7 @@
       --code-bg: #1f2028;
       --accent: #c084fc;
       --accent-bg: rgba(192, 132, 252, 0.15);
+      --accent-bg-static: rgb(48, 40, 63);
       --accent-border: rgba(192, 132, 252, 0.5);
       --social-bg: rgba(47, 48, 58, 0.5);
       --shadow:

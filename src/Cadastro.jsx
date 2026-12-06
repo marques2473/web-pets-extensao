@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 function Cadastro() {
+   const [username, setUsername] = useState("");
    const [email, setEmail] = useState("");
    const [password, setPassword] = useState("");
    const navigate = useNavigate();
@@ -15,14 +16,14 @@ function Cadastro() {
             method: "POST",
             mode: "cors", // necessário pra fazer a comunicação por portas diferentes (front: 5173, back: 3000). CORS é implementado no back-end (index.js).
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, password }),
+            body: JSON.stringify({ username, email, password }),
          });
 
          const data = await response.json();
 
          if (!response.ok) {
             console.log("falha no cadastro !!1! - response not ok");
-            window.alert("falha no cadastro !!1! - response not ok");
+            window.alert(JSON.stringify(data));
             return;
          }
 
@@ -50,6 +51,15 @@ function Cadastro() {
          <div id="body">
             <h1>Fazer Cadastro</h1>
             <form action={handleCadastro}>
+               <input
+                  type="username"
+                  id="username"
+                  name="username"
+                  placeholder="Nome de usuário único"
+                  onChange={(e) => setUsername(e.target.value)}
+                  value={username}
+                  required
+               />
                <input
                   type="email"
                   id="email"

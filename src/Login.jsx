@@ -24,7 +24,7 @@ function Login() {
 
          if (!response.ok) {
             console.log("falha no login !!1! - response not ok");
-            window.alert("falha no login !!1! - response not ok");
+            window.alert("JSON.stringify(data)");
             return;
          }
 

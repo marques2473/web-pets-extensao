@@ -43,6 +43,7 @@ function Header() {
       await postLogOut();
       setLoggedIn(false);
       setBotaoCarregando(false);
+      navigate("/");
    };
 
    return (

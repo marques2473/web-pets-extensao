@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { getUser } from "../servico/getSessionServico";
 import HeaderPfp from "../stateful/HeaderProfileIcon";
 import "../styles/ProfileDropDown.css";
 

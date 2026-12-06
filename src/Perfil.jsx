@@ -1,12 +1,17 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { getUser } from "./components/servico/getSessionServico";
 import "./styles/Perfil.css";
 import fotoPerfil from "./assets/fotoPerfil.jpg";
 import Header from "./components/stateless/Header";
-import { useNavigate } from "react-router-dom";
+import EditarFoto from "./components/stateless/PerfilEditarFoto";
+import Foto from "./components/stateless/PerfilGetFoto";
 
 function PerfilUsuario() {
    const [user, setUser] = useState("");
+   const [editandoPerfil, setEditandoPerfil] = useState(false);
+   const [btnEditarPerfilStr, setBtnEditarPerfilStr] =
+      useState("Editar Perfil");
    const navigate = useNavigate();
 
    useEffect(() => {
@@ -20,12 +25,19 @@ function PerfilUsuario() {
    }, []);
 
    const [usuario, setUsuario] = useState({
-      nome: "Suzani Preta",
+      nome: "Asa",
       email: "Suzani.Preta@email.com",
       foto: fotoPerfil,
    });
-   const handleChange = () => {
-      alert("Você clicou no botão de editar perfil.");
+
+   const handleEditProfile = () => {
+      if (!editandoPerfil) {
+         setEditandoPerfil(true);
+         setBtnEditarPerfilStr("Salvar Mudanças");
+      } else {
+         setEditandoPerfil(false);
+         setBtnEditarPerfilStr("Editar Perfil");
+      }
    };
 
    const petPost = [
@@ -60,14 +72,27 @@ function PerfilUsuario() {
          <Header />
          <div className="pagina-perfil">
             <div className="perfil-usuario">
-               <img
-                  src={usuario.foto}
-                  alt="Foto de Perfil"
-                  className="foto-perfil"
-               />
-               <h2>{usuario.nome}</h2>
+               <div className="foto-perfil-container">
+                  {/* quando tiver "user.foto" ele mostra ela, se não tiver mostra o ícone de perfil */}
+                  <Foto foto={user.foto}/>
+                  <EditarFoto
+                     editando={editandoPerfil}
+                     onClick={() => {
+                        // código pra alterar foto de perfil no back
+                        window.alert("editando foto"); // alert pra testar se dá pra clicar
+                     }}
+                  />
+               </div>
+               <h2 onClick={() => console.log(editandoPerfil)}>
+                  {usuario.nome}
+               </h2>
                <p>{user.email}</p>
-               <button onClick={handleChange}>Editar Perfil</button>
+               <button
+                  className={editandoPerfil ? "btnEditando" : ""}
+                  onClick={handleEditProfile}
+               >
+                  {btnEditarPerfilStr}
+               </button>
             </div>
 
             <main className="pet-posts">

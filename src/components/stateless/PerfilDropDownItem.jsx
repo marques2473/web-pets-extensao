@@ -1,4 +1,4 @@
-function DropDownElement(props) {
+function DropDownItem(props) {
    return (
       <div className={props.className} onClick={props.onClick}>
          {props.children}
@@ -6,4 +6,4 @@ function DropDownElement(props) {
    );
 }
 
-export default DropDownElement;
+export default DropDownItem;

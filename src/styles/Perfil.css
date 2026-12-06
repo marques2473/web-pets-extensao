@@ -17,7 +17,7 @@
 
       button {
          background-color: var(--accent-bg);
-         color: #fff;
+         color: var(--text);
          border: none;
          padding: 12px 32px;
          border-radius: 30px;
@@ -30,10 +30,21 @@
 
          &:hover {
             background-color: var(--accent);
+            color: var(--text-h);
          }
 
          &:active {
             transform: scale(0.98);
+         }
+      }
+
+      .btnEditando {
+         background-color: var(--accent);
+         color: var(--text-h);
+
+         &:hover {
+            background-color: var(--accent-bg);
+            color: var(--text);
          }
       }
 
@@ -48,13 +59,78 @@
          font-size: 26px;
       }
 
-      .foto-perfil {
+      img,
+      .img {
          width: 10rem;
          aspect-ratio: 1/1;
          border-radius: 50%;
-         object-fit: cover;
-         border: 3px solid var(--border);
+
+         display: block;
+         margin-bottom: 0;
+
+         outline: 3px solid var(--border);
+      }
+      .img {
+         position: relative;
+         display: flex;
+      }
+      #placeholderPfp {
+         margin: auto;
+         height: 75%;
+         width: 75%;
+      }
+
+      .foto-perfil-container {
+         position: relative;
+         display: inline-block;
+         line-height: 0;
          margin-bottom: 20px;
+
+         .editFotoContainer {
+            position: relative;
+
+            top: -50%;
+            left: 50%;
+
+            width: 0px; /* renderizar pra funcionar como âncora */
+         }
+
+         &::after {
+            position: absolute;
+            inset: 0;
+            content: "";
+            border-radius: 50%;
+            pointer-events: none; /* bloqueia selecionar ao arrastar mouse pela foto */
+         }
+         &:hover {
+            .editFotoOverlay {
+               position: absolute;
+               top: -5rem;
+               right: -5rem;
+               width: 10rem;
+               height: 10rem;
+               border-radius: 50%;
+
+               user-select: none;
+
+               background-color: rgba(0, 0, 0, 0.5);
+            }
+            .editFotoIcon {
+               opacity: 1;
+            }
+         }
+
+         .editFotoIcon {
+            position: absolute;
+            top: 4rem;
+            right: 4rem;
+
+            color: var(--text-h);
+            opacity: 0;
+
+            height: 2rem;
+            width: 2rem;
+         }
       }
    }
 

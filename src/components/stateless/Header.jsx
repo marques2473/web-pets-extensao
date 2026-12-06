@@ -2,8 +2,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { getUser } from "../servico/getSessionServico";
 import "../styles/Header.css";
-import PfpDropDown from "./ProfileDropDown";
-import DropDownElement from "./ProfileDropDownElement";
+import PfpDropDown from "./PerfilDropDown";
+import DropDownItem from "./PerfilDropDownItem";
 import postLogOut from "../servico/postLogOut";
 
 function Header() {
@@ -15,8 +15,10 @@ function Header() {
       async function setUsuario() {
          const usuario = await getUser();
          if (usuario == null) console.log("Header pfp/dd: não logado");
-         console.log("Header pfp/dd: logado com sucesso");
-         setLoggedIn(true);
+         else {
+            console.log("Header pfp/dd: logado com sucesso");
+            setLoggedIn(true);
+         }
       }
       setUsuario();
    }, []);
@@ -30,6 +32,7 @@ function Header() {
       navigate("/cadastro");
    };
    const handlePerfil = () => {
+      console.log(loggedIn);
       if (botaoCarregando) return;
       navigate("/perfil");
    };
@@ -52,30 +55,30 @@ function Header() {
          </Link>
          <p id="search">Search Fica Aqui, placeholder</p>
          <PfpDropDown>
-            <DropDownElement
+            <DropDownItem
                className={loggedIn ? "ddElement" : "displayHide"}
                onClick={handlePerfil}
             >
                <h2>Meu Perfil</h2>
-            </DropDownElement>
-            <DropDownElement
+            </DropDownItem>
+            <DropDownItem
                className={loggedIn ? "displayHide" : "ddElement"}
                onClick={handleLogin}
             >
                <h2>Login</h2>
-            </DropDownElement>
-            <DropDownElement
+            </DropDownItem>
+            <DropDownItem
                className={loggedIn ? "displayHide" : "ddElement"}
                onClick={handleCadastro}
             >
                <h2>Cadastrar</h2>
-            </DropDownElement>
-            <DropDownElement
+            </DropDownItem>
+            <DropDownItem
                className={loggedIn ? "ddElement" : "displayHide"}
                onClick={handleLogOut}
             >
                <h2 style={{ color: "#f00" }}>Log Out</h2>
-            </DropDownElement>
+            </DropDownItem>
          </PfpDropDown>
       </div>
    );

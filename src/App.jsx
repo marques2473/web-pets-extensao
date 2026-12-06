@@ -4,6 +4,8 @@ import { getToken, getUser } from "./components/servico/getSessionServico";
 import Header from "./components/stateless/Header";
 import PetCard from "./components/stateless/PetCard";
 import "./styles/App.css";
+import ListaPets from "./components/stateful/Lista";
+import CadastroPet from "./CadastroPet";
 
 function App() {
    const [botaoCarregando, setBotaoCarregando] = useState(false);
@@ -55,7 +57,19 @@ function App() {
                </button>
             </Link> */}
 
-            <button
+            <div id="body">
+               <ListaPets />
+            </div>
+
+            <div>
+               <Link to={"/cadastroPet"}>
+                  <button type="button" className="counter">
+                     <p>Cadastrar pet</p>
+                  </button>
+               </Link>
+            </div>
+            
+            {/* <button
                type="button"
                className="counter"
                onClick={() => printToken()}
@@ -71,7 +85,7 @@ function App() {
                disabled={botaoCarregando}
             >
                debug: print e alert "get session.user"
-            </button>
+            </button> */}
 
             {/* <button
                type="button"
@@ -83,7 +97,7 @@ function App() {
             </button> */}
          </section>
 
-         <div className="ticks"></div>
+         {/* <div className="ticks"></div>
 
          <section id="next-steps">
             <div id="docs">
@@ -156,7 +170,7 @@ function App() {
          </section>
 
          <div className="ticks"></div>
-         <section id="spacer"></section>
+         <section id="spacer"></section> */}
       </>
    );
 }

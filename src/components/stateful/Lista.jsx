@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import PetCard from "./stateless/PetCard";
-import "./styles/Lista.css";
+import { listarPosts } from "./../servico/petsApi";
+import PetCard from "../stateless/PetCard";
+import "../../styles/Lista.css";
 
-//Busca os posts no Supabase e mostra um card para cada um.
+// Busca os posts no back-end e mostra um card para cada um.
 // MeusPets: só os pets da pessoa logada (os que ela cadastrou)
-// temDono: true / false para o filtro do header
+// temDono: true / false para o filtro do header (omitir = todos)
 
 function ListaPets({ MeusPets = false, temDono }) {
    const [pets, setPets] = useState(null); // null = carregando
@@ -13,26 +14,17 @@ function ListaPets({ MeusPets = false, temDono }) {
 
    useEffect(() => {
       let cancelado = false;
+      setPets(null);
+      setErro("");
 
-      async function carregar() {
-         try {
-            let userId;
-            if (MeusPets) {
-               const { data } = await supabase.auth.getUser();
-               userId = data?.user?.id;
-               if (!userId) {
-                  if (!cancelado) setPets([]);
-                  return;
-               }
-            }
-            const posts = await listarPosts({ temDono, userId });
+      listarPosts({ temDono, meus: MeusPets })
+         .then((posts) => {
             if (!cancelado) setPets(posts);
-         } catch {
-            if (!cancelado) setErro("Não foi possível carregar os pets.");
-         }
-      }
+         })
+         .catch((e) => {
+            if (!cancelado) setErro(e.message);
+         });
 
-      carregar();
       return () => {
          cancelado = true;
       };
@@ -45,7 +37,7 @@ function ListaPets({ MeusPets = false, temDono }) {
       return (
          <p className="lista-vazia">
             Nenhum pet cadastrado ainda.{" "}
-            <Link to="/cadastro-pet">Cadastrar o primeiro</Link>
+            <Link to="/cadastroPet">Cadastrar o primeiro</Link>
          </p>
       );
    }

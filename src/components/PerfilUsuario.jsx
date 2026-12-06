@@ -10,8 +10,8 @@ function PerfilUsuario() {
     });
 
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [activeTab, setActiveTab] = useState("posts"); // posts (作品) | history (历史)
-    const [activeNav, setActiveNav] = useState("home"); // home | chat | following
+    const [activeTab, setActiveTab] = useState("posts"); 
+    const [activeNav, setActiveNav] = useState("home"); 
 
 
     const petPosts = [
@@ -33,10 +33,10 @@ function PerfilUsuario() {
         e.preventDefault();
         if (editForm.novaSenha || editForm.confirmarSenha) {
             if (editForm.novaSenha !== editForm.confirmarSenha) {
-                return alert("As novas senhas não coincidem! (两次新密码不一致)");
+                return alert("As novas senhas não coincidem! ");
             }
             if (!editForm.senhaAtual) {
-                return alert("Por favor, digite sua senha atual! (请输入原密码)");
+                return alert("Por favor, digite sua senha atual! ");
             }
             alert("Senha alterada com sucesso!");
         }

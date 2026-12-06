@@ -9,6 +9,32 @@ const getUser = async () => {
    else return null;
 };
 
+const getUsername = async () => {
+   try {
+      const response = await fetch("htttp://127.0.0.1:3000/auth/getSession", {
+         method: "GET",
+         mode: "cors",
+         headers: { "Content-Type": "application/json" },
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+         console.log(JSON.stringify(data));
+         window.alert("falha ao resgatar username - response not ok");
+         return null;
+      }
+
+      console.log("username resgadato:");
+      console.log(data);
+      return data;
+   } catch (error) {
+      console.log("#!#!#! ERRO em getUsername");
+      console.log(error);
+      window.alert(error);
+   }
+};
+
 const getSession = async () => {
    try {
       const response = await fetch("http://127.0.0.1:3000/auth/getSession", {
@@ -20,7 +46,7 @@ const getSession = async () => {
       const data = await response.json();
 
       if (!response.ok) {
-         console.log("falha ao resgatar seção - response not ok");
+         console.log(JSON.stringify(data));
          window.alert("falha ao resgatar seção - response not ok");
          return null;
       }
@@ -43,6 +69,6 @@ const getSession = async () => {
    }
 };
 
-export { getToken, getUser };
+export { getToken, getUser, getUsername };
 
 export default getSession;

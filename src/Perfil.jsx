@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { getUser } from "./components/servico/getSessionServico";
+import { getUser, getUsername } from "./components/servico/getSessionServico";
 import "./styles/Perfil.css";
 import fotoPerfil from "./assets/fotoPerfil.jpg";
 import Header from "./components/stateless/Header";
@@ -9,26 +9,23 @@ import Foto from "./components/stateless/PerfilGetFoto";
 
 function PerfilUsuario() {
    const [user, setUser] = useState("");
+   const [username, setUsername] = useState("Usuário");
    const [editandoPerfil, setEditandoPerfil] = useState(false);
    const [btnEditarPerfilStr, setBtnEditarPerfilStr] =
       useState("Editar Perfil");
    const navigate = useNavigate();
 
+   // get usuario e salvar
    useEffect(() => {
       async function setUsuario() {
          const usuario = await getUser();
          console.log(usuario);
          if (usuario == null) navigate("/");
+         setUsername(usuario.user_metadata.username); // salva username q tá nos metadados
          setUser(usuario);
       }
       setUsuario();
    }, []);
-
-   const [usuario, setUsuario] = useState({
-      nome: "Asa",
-      email: "Suzani.Preta@email.com",
-      foto: fotoPerfil,
-   });
 
    const handleEditProfile = () => {
       if (!editandoPerfil) {
@@ -74,7 +71,7 @@ function PerfilUsuario() {
             <div className="perfil-usuario">
                <div className="foto-perfil-container">
                   {/* quando tiver "user.foto" ele mostra ela, se não tiver mostra o ícone de perfil */}
-                  <Foto foto={user.foto}/>
+                  <Foto foto={user.foto} />
                   <EditarFoto
                      editando={editandoPerfil}
                      onClick={() => {
@@ -83,9 +80,7 @@ function PerfilUsuario() {
                      }}
                   />
                </div>
-               <h2>
-                  {usuario.nome}
-               </h2>
+               <h2>{username}</h2>
                <p>{user.email}</p>
                <button
                   className={editandoPerfil ? "btnEditando" : ""}

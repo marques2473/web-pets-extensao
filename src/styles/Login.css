@@ -22,3 +22,12 @@ form {
       }
    }
 }
+
+/* 
+#botaoCarregando {
+   background-color: blue;
+   :hover {
+      cursor: wait;
+      background-color: red;
+   }
+} */

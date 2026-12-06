@@ -77,6 +77,7 @@ function Header() {
             <DropDownItem
                className={loggedIn ? "ddElement" : "displayHide"}
                onClick={handleLogOut}
+               // id={botaoCarregando ? "botaoCarregando" : ""}
             >
                <h2 style={{ color: "#f00" }}>Log Out</h2>
             </DropDownItem>

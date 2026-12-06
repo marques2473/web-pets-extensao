@@ -1,15 +1,16 @@
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 import Header from "./components/stateless/Header";
 import "./styles/Login.css";
-import { useNavigate } from "react-router-dom"; // if you use React Router
-import { useState } from "react";
 
 function Login() {
+   const [carregando, setCarregando] = useState(false);
    const [email, setEmail] = useState("");
    const [password, setPassword] = useState("");
    const navigate = useNavigate();
 
    // handleLogin é um "semi" controlador, que basicamente faz uma chamada ao back-end com o email e a senha q a pessoa colocou,
-   // e pega os dados retornados do back-end e salva eles pra poder usar o token 
+   // e pega os dados retornados do back-end e salva eles pra poder usar o token
    // nota: o token será usado no middleware de todas as outras chamadas ao back-end que não forem login ou cadastro
    const handleLogin = async (e) => {
       try {
@@ -24,7 +25,7 @@ function Login() {
 
          if (!response.ok) {
             console.log("falha no login !!1! - response not ok");
-            window.alert("JSON.stringify(data)");
+            window.alert(JSON.stringify(data));
             return;
          }
 
@@ -47,17 +48,22 @@ function Login() {
       }
    };
 
+   const handleLoginButton = async () => {
+      setCarregando(true);
+      await handleLogin();
+      setCarregando(false);
+   };
+
    return (
       <>
          <Header />
          <div id="body">
             <h1>Fazer Login</h1>
-            <form action={handleLogin}>
+            <form action={handleLoginButton}>
                <input
-                  type="email"
                   id="email"
                   name="email"
-                  placeholder="Email"
+                  placeholder="Email ou nome de usuário"
                   onChange={(e) => setEmail(e.target.value)}
                   value={email}
                   required
@@ -71,7 +77,11 @@ function Login() {
                   value={password}
                   required
                />
-               <input type="submit" value="Entrar" />
+               <input
+                  type="submit"
+                  value="Entrar"
+                  // class={carregando ? "botaoCarregando" : ""} // altera mouse enquanto ele carrega, n funciona
+               />
             </form>
          </div>
       </>

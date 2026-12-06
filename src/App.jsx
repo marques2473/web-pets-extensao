@@ -4,6 +4,7 @@ import { getToken, getUser } from "./components/servico/getSessionServico";
 import Header from "./components/stateless/Header";
 import PetCard from "./components/stateless/PetCard";
 import postLogOut from "./components/servico/postLogOut";
+import Lista from "./components/stateful/Lista";
 import "./styles/App.css";
 
 function App() {
@@ -83,6 +84,10 @@ function App() {
                Log Out
             </button> */}
          </section>
+
+         <div id="body">
+            <Lista />
+         </div>
 
          <div className="ticks"></div>
 

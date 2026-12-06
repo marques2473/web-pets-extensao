@@ -1,4 +1,4 @@
-// import { especies } from "./Pets";
+import { especies } from "./../servico/petsApi";
 
 const SITUACOES = {
    perdido: "Perdido",

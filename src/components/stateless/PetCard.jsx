@@ -1,4 +1,5 @@
 import { especies } from "../servico/petsService";
+import { useNavigate } from "react-router-dom";
 
 const SITUACOES = {
    perdido: "Perdido",
@@ -12,8 +13,9 @@ function nomeDaEspecie(pet) {
 }
 
 function PetCard({ pet }) {
+   const navigate = useNavigate();
    return (
-      <div id="pet-card-container">
+      <div id="pet-card-container" onClick={() => {navigate("/telaPost")}}>
          <article className="pet-card">
             {pet.fotos != null && pet.fotos.length > 0 && (
                <div className="pet-fotos">

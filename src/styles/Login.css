@@ -23,11 +23,11 @@ form {
    }
 }
 
-/* 
-#botaoCarregando {
+
+#carregando {
    background-color: blue;
    :hover {
       cursor: wait;
       background-color: red;
    }
-} */
+}

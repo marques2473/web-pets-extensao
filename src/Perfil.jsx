@@ -2,9 +2,10 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { getUser, getToken } from "./components/servico/getSessionServico";
 import "./styles/Perfil.css";
-import Header from "./components/stateless/Header";
+import Header from "./components/stateful/Header";
 import EditarFoto from "./components/stateless/PerfilEditarFoto";
-import Foto from "./components/stateless/PerfilGetFoto";
+import Foto from "./components/stateless/GetFotoPerfil";
+import ListaPets from "./components/stateful/Lista";
 
 const serverURL = "http://127.0.0.1:3000";
 
@@ -137,6 +138,7 @@ function PerfilUsuario() {
 
             <main className="pet-posts">
                <h2 className="titulo-secao">Animais Registrados</h2>
+               <ListaPets MeusPets={true} />
             </main>
          </div>
       </>

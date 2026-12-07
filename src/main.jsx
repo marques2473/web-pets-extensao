@@ -6,6 +6,7 @@ import Login from "./Login.jsx";
 import Cadastro from "./Cadastro.jsx";
 import CadastroPet from "./CadastroPet.jsx";
 import Perfil from "./Perfil.jsx";
+import TelaPost from "./TelaPost.jsx";
 
 const root = document.getElementById("root");
 
@@ -17,6 +18,7 @@ ReactDOM.createRoot(root).render(
          <Route path="/cadastro" element={<Cadastro />} />
          <Route path="/cadastroPet" element={<CadastroPet />} />
          <Route path="/perfil" element={<Perfil />} />
+         <Route path="/telaPost" element={<TelaPost />} />
       </Routes>
    </BrowserRouter>,
 );

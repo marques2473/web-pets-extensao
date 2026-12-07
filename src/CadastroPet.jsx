@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Header from "./components/stateless/Header";
+import Header from "./components/stateful/Header";
 import { criarPost, especies } from "./components/servico/petsService";
 import "./styles/Login.css";
 import "./styles/CadastroPet.css";
@@ -189,7 +189,8 @@ function CadastroPet() {
                         <option value="" hidden>
                            Selecione
                         </option>
-                        <option value="encontrado">Encontrei um pet</option>
+                        <option value="perdido">Perdi meu pet</option>
+                        <option value="encontrado">Encontrei o pet de alguém</option>
                         <option value="adocao">Disponível para adoção</option>
                      </select>
                   </div>

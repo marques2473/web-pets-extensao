@@ -1,9 +1,10 @@
-import Header from "./components/stateless/Header";
+import Header from "./components/stateful/Header";
 import "./styles/Login.css";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 function Cadastro() {
+   const [botaoCarregando, setBotaoCarregando] = useState(false);
    const [username, setUsername] = useState("");
    const [email, setEmail] = useState("");
    const [password, setPassword] = useState("");
@@ -35,6 +36,7 @@ function Cadastro() {
          console.log("user:");
          console.log(JSON.stringify(data.user));
 
+         setBotaoCarregando(false);
          window.alert(data.message);
          navigate("/");
       } catch (err) {
@@ -42,15 +44,22 @@ function Cadastro() {
          console.log(JSON.stringify({ email, password }));
          console.log({ email, password });
          console.log(err);
+         setBotaoCarregando(false);
          window.alert(err);
       }
    };
+
+   const handleCadastroButton = () => {
+      setBotaoCarregando(true);
+      handleCadastro();
+   }
+
    return (
       <>
          <Header />
          <div id="body">
             <h1>Fazer Cadastro</h1>
-            <form action={handleCadastro}>
+            <form action={handleCadastroButton}>
                <input
                   type="username"
                   id="username"
@@ -78,7 +87,11 @@ function Cadastro() {
                   value={password}
                   required
                />
-               <input type="submit" value="Entrar" />
+               <input
+                  type="submit"
+                  value="Entrar"
+                  style={{ cursor: botaoCarregando ? "wait" : "pointer" }}
+               />
             </form>
          </div>
       </>

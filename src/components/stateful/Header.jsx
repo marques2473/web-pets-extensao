@@ -1,9 +1,9 @@
-import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { getUser } from "../servico/getSessionServico";
 import "../styles/Header.css";
 import PfpDropDown from "./PerfilDropDown";
-import DropDownItem from "./PerfilDropDownItem";
+import DropDownItem from "../stateless/HeaderDropDownItem";
 import postLogOut from "../servico/postLogOut";
 
 function Header() {
@@ -48,6 +48,7 @@ function Header() {
       await postLogOut();
       setLoggedIn(false);
       setBotaoCarregando(false);
+      localStorage.setItem("pfp", null);
       navigate("/");
    };
 

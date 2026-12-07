@@ -112,7 +112,7 @@ function PerfilUsuario() {
             <div className="perfil-usuario">
                <div className="foto-perfil-container">
                   {/* default pro icon de perfil qnd n tiver foto */}
-                  <Foto foto={avatarUrl} />
+                  <Foto foto={avatarUrl} id="placeholderPfp" />
                   <EditarFoto
                      editando={editandoPerfil}
                      onClick={() => {

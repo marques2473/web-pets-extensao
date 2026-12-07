@@ -5,7 +5,7 @@
    position: sticky;
    z-index: 10;
 
-   background-color: var(--drop-down-bg);
+   background-color: var(--accent-bg-static);
    border-bottom: 1px solid var(--border);
 
    padding: 0 1rem 0 1rem;
@@ -62,15 +62,26 @@
    border-radius: 64px;
    gap: 0.5rem;
 
-   /* padding: 0.5rem 1rem 0.5rem 1rem; */
    outline: 1px solid var(--border);
 
-   p {
-      align-self: center;
+   &:focus-within {
+      outline: 2px solid var(--accent-border);
    }
 
-   &:active {
-      outline: 2px solid var(--accent-border);
+   input {
+      flex-grow: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      padding: 0;
+      font-size: 1rem;
+      color: var(--text);
+
+      &::placeholder {
+         color: var(--text);
+         opacity: 0.55;
+      }
    }
 }
 
@@ -91,7 +102,7 @@
 
    &:active {
       /* outline: 1px solid var(--accent); */
-      color: var(--accent)
+      color: var(--accent);
    }
 }
 

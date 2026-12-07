@@ -54,6 +54,7 @@
       --accent: #c084fc;
       --accent-bg: rgba(192, 132, 252, 0.15);
       --accent-bg-static: rgba(48, 40, 63);
+      --drop-down-bg: rgba(48, 40, 63, 0.85);
       --accent-border: rgba(192, 132, 252, 0.5);
       --social-bg: rgba(47, 48, 58, 0.5);
       --shadow:
@@ -84,4 +85,5 @@ body {
    justify-content: center;
    align-items: center;
    gap: 2rem;
+   /* background-color: blue; */
 }

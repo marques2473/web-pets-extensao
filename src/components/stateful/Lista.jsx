@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { listarPosts } from "../servico/petsService";
+import { listarPosts, especies } from "../servico/petsService";
 import PetCard from "../stateless/PetCard";
 import "../styles/Lista.css";
 
@@ -8,7 +8,14 @@ import "../styles/Lista.css";
 // MeusPets: só os pets da pessoa logada (os que ela cadastrou)
 // temDono: true / false para o filtro do header (omitir = todos)
 
-function ListaPets({ MeusPets = false, temDono }) {
+function nomeDaEspecie(pet) {
+   if (pet.especie === "outro") return pet.especie_outra ?? "";
+   return (
+      especies.find((e) => e.valor === pet.especie)?.rotulo ?? pet.especie ?? ""
+   );
+}
+
+function ListaPets({ MeusPets = false, temDono, busca = "" }) {
    const [pets, setPets] = useState(null); // null = carregando
    const [erro, setErro] = useState("");
 
@@ -42,9 +49,33 @@ function ListaPets({ MeusPets = false, temDono }) {
       );
    }
 
+   const termo = busca.trim().toLowerCase();
+
+   const filtrados =
+      termo === ""
+         ? pets
+         : pets.filter((pet) => {
+              const campos = [
+                 pet.nome,
+                 pet.descricao,
+                 pet.especie_outra,
+                 pet.nome_dono,
+                 nomeDaEspecie(pet),
+              ];
+              return campos.some((c) =>
+                 (c ?? "").toString().toLowerCase().includes(termo),
+              );
+           });
+
+   if (filtrados.length === 0) {
+      return (
+         <p className="lista-vazia">Nenhum pet encontrado para "{busca}".</p>
+      );
+   }
+
    return (
       <div className="lista-pets">
-         {pets.map((pet) => (
+         {filtrados.map((pet) => (
             <PetCard key={pet.id} pet={pet} />
          ))}
       </div>

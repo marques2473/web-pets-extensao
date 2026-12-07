@@ -1,14 +1,16 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { getUser } from "../servico/getSessionServico";
+import { Search } from "lucide-react";
 import "../styles/Header.css";
 import PfpDropDown from "./HeaderDropDown";
 import DropDownItem from "../stateless/HeaderDropDownItem";
 import postLogOut from "../servico/postLogOut";
 import Filtro from "./HeaderFiltro";
 
-function Header() {
+function Header({ onBuscar = () => {} }) {
    const [botaoCarregando, setBotaoCarregando] = useState(false);
+   const [textoBusca, setTextoBusca] = useState("");
    const navigate = useNavigate();
    const location = useLocation();
    const [loggedIn, setLoggedIn] = useState(false);
@@ -53,6 +55,10 @@ function Header() {
       navigate("/");
    };
 
+   const handleBuscar = () => {
+      onBuscar(textoBusca.trim());
+   };
+
    return (
       <div id="header">
          <Link
@@ -65,13 +71,25 @@ function Header() {
          <div id="search">
             <Filtro>
                <DropDownItem className="ddElement">
-                  <h3>Item 1</h3>
+                  <h3>Item 1 filtro</h3>
                </DropDownItem>
                <DropDownItem className="ddElement">
-                  <h3>Item 2</h3>
+                  <h3>Item 2 filtro</h3>
                </DropDownItem>
             </Filtro>
-            <p>Search Fica Aqui, placeholder</p>
+            <input
+               id="search-input"
+               type="text"
+               value={textoBusca}
+               onChange={(e) => setTextoBusca(e.target.value)}
+               onKeyDown={(e) => {
+                  handleBuscar();
+               }}
+               placeholder="Pesquisar pets..."
+            />
+            <div id="filtro" onClick={handleBuscar}>
+               <Search />
+            </div>
          </div>
 
          {location.pathname != "/cadastroPet" && (

@@ -42,6 +42,12 @@
          outline: 2px solid var(--accent-border);
       }
    }
+
+   #placeholderPfp {
+      display: flex;
+      height: 100%;
+      width: 100%;
+   }
 }
 
 #search {

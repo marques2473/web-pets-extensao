@@ -69,7 +69,7 @@ function Header() {
             </div>
          )}
 
-         <PfpDropDown>
+         <PfpDropDown loggedIn={loggedIn}>
             <DropDownItem
                className={loggedIn ? "ddElement" : "displayHide"}
                onClick={handlePerfil}

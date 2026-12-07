@@ -42,10 +42,6 @@ function ListaPets({ MeusPets = false, temDono }) {
       );
    }
 
-   console.log("pets")
-   console.log(pets)
-   console.log("pets.length")
-   console.log(pets.length)
    return (
       <div className="lista-pets">
          {pets.map((pet) => (

@@ -5,7 +5,8 @@ const API_URL = "http://127.0.0.1:3000";
 export const especies = [
    { valor: "cachorro", rotulo: "Cachorro" },
    { valor: "gato", rotulo: "Gato" },
-   { valor: "outro", rotulo: "Outro" },
+   { valor: "passaro", rotulo: "Pássaro" },
+   { valor: "outro", rotulo: "Outro..." },
 ];
 
 async function lerErro(resposta, padrao) {

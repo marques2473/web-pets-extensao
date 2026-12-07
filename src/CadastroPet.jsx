@@ -9,14 +9,18 @@ const fotos_max = 5;
 const tamanho_max = 5; //5 mB
 const foto_valida = ["image/jpeg", "image/png", "image/webp"];
 
+// Keys are the actual `posts` column names (snake_case).
+// `temNome` is intentionally the only camelCase key: it is UI-only and
+// stripped before sending.
 const categorias = {
-   situacao: "",
+   situacao: "encontrado",
+   temNome: false,        // UI only — not sent to backend
    nome: "",
    especie: "",
-   especieOutra: "",
+   especie_outra: "",     // was: especieOutra
    descricao: "",
-   temDono: false,
-   nomeDono: "",
+   tem_dono: false,       // was: temDono
+   nome_dono: "",         // was: nomeDono
 };
 
 function CadastroPet() {
@@ -27,7 +31,6 @@ function CadastroPet() {
    const [erro, setErro] = useState("");
    const [enviando, setEnviando] = useState(false);
 
-   // miniaturas das fotos escolhidas (e limpeza da memória quando mudam)
    useEffect(() => {
       const urls = fotos.map((foto) => URL.createObjectURL(foto));
       setPreviews(urls);
@@ -44,15 +47,18 @@ function CadastroPet() {
 
    function handleFotos(event) {
       const escolhidas = [...event.target.files];
-      event.target.value = ""; // permite escolher o mesmo arquivo de novo
+      event.target.value = "";
 
       const validas = escolhidas.filter(
-         (f) => foto_valida.includes(f.type) && f.size <= tamanho_max * 1024 * 1024,
+         (f) =>
+            foto_valida.includes(f.type) && f.size <= tamanho_max * 1024 * 1024,
       );
       const total = [...fotos, ...validas].slice(0, fotos_max);
 
       if (validas.length < escolhidas.length) {
-         setErro(`Só são aceitas fotos JPG, PNG ou WEBP de até ${tamanho_max} MB.`);
+         setErro(
+            `Só são aceitas fotos JPG, PNG ou WEBP de até ${tamanho_max} MB.`,
+         );
       } else if (fotos.length + validas.length > fotos_max) {
          setErro(`Você pode enviar no máximo ${fotos_max} fotos.`);
       } else {
@@ -71,7 +77,16 @@ function CadastroPet() {
       setErro("");
 
       try {
-         await criarPost({ dados: form, fotos });
+         // UI-only fields are dropped.
+         // Nullable columns are nulled when the user did not fill them,
+         // otherwise the backend sends "" which violates the CHECK
+         // constraints (nome_dono, especie_outra).
+         const { temNome, ...dados } = form;
+         if (dados.especie !== "outro") dados.especie_outra = null;
+         if (!dados.tem_dono) dados.nome_dono = null;
+         if (!dados.descricao) dados.descricao = null;
+
+         await criarPost({ dados, fotos });
          navigate("/perfil");
       } catch (e) {
          setErro(e.message || "Não foi possível cadastrar o pet.");
@@ -92,18 +107,30 @@ function CadastroPet() {
             )}
 
             <form className="pet-form" onSubmit={handleSubmit}>
+               <label className="check">
+                  <input
+                     type="checkbox"
+                     name="temNome"
+                     checked={form.temNome}
+                     onChange={handleChange}
+                  />
+                  Este pet tem nome
+               </label>
+
                <div className="linha">
-                  <div className="campo">
-                     <label htmlFor="nome">Nome</label>
-                     <input
-                        id="nome"
-                        name="nome"
-                        type="text"
-                        value={form.nome}
-                        onChange={handleChange}
-                        required
-                     />
-                  </div>
+                  {form.temNome && (
+                     <div className="campo">
+                        {/* id/htmlFor fixed: was "nomeDono" (copy-paste) */}
+                        <label htmlFor="nome">Nome do pet</label>
+                        <input
+                           id="nome"
+                           name="nome"
+                           type="text"
+                           value={form.nome}
+                           onChange={handleChange}
+                        />
+                     </div>
+                  )}
 
                   <div className="campo">
                      <label htmlFor="especie">Espécie</label>
@@ -114,9 +141,7 @@ function CadastroPet() {
                         onChange={handleChange}
                         required
                      >
-                        <option value="" disabled>
-                           Selecione
-                        </option>
+                        <option value="" hidden>Selecione</option>
                         {especies.map((e) => (
                            <option key={e.valor} value={e.valor}>
                               {e.rotulo}
@@ -126,37 +151,59 @@ function CadastroPet() {
                   </div>
                </div>
 
+               <label className="check">
+                  <input
+                     type="checkbox"
+                     name="tem_dono"                // was: temDono
+                     checked={form.tem_dono}
+                     onChange={handleChange}
+                  />
+                  Este pet tem dono
+               </label>
+
+               <div className="linha">
+                  {form.tem_dono && (
+                     <div className="campo">
+                        <label htmlFor="nome_dono">Nome do dono</label>
+                        <input
+                           id="nome_dono"
+                           name="nome_dono"          // was: nomeDono
+                           type="text"
+                           value={form.nome_dono}
+                           onChange={handleChange}
+                        />
+                     </div>
+                  )}
+
+                  <div className="campo">
+                     <label htmlFor="situacao">Status</label>
+                     <select
+                        id="situacao"
+                        name="situacao"
+                        value={form.situacao}
+                        onChange={handleChange}
+                        required
+                     >
+                        <option value="" hidden>Selecione</option>
+                        <option value="encontrado">Encontrei um pet</option>
+                        <option value="adocao">Disponível para adoção</option>
+                     </select>
+                  </div>
+               </div>
+
                {form.especie === "outro" && (
                   <div className="campo">
-                     <label htmlFor="especieOutra">Qual espécie?</label>
+                     <label htmlFor="especie_outra">Qual espécie?</label>
                      <input
-                        id="especieOutra"
-                        name="especieOutra"
+                        id="especie_outra"
+                        name="especie_outra"         // was: especieOutra
                         type="text"
-                        value={form.especieOutra}
+                        value={form.especie_outra}
                         onChange={handleChange}
                         required
                      />
                   </div>
                )}
-
-               <div className="campo">
-                  <label htmlFor="situacao">Status</label>
-                  <select
-                     id="situacao"
-                     name="situacao"
-                     value={form.situacao}
-                     onChange={handleChange}
-                     required
-                  >
-                     <option value="" disabled>
-                        Selecione
-                     </option>
-                     <option value="perdido">Perdi meu pet</option>
-                     <option value="encontrado">Encontrei um pet</option>
-                     <option value="adocao">Disponível para adoção</option>
-                  </select>
-               </div>
 
                <div className="campo">
                   <label htmlFor="descricao">Descrição</label>
@@ -170,32 +217,10 @@ function CadastroPet() {
                   />
                </div>
 
-               <label className="check">
-                  <input
-                     type="checkbox"
-                     name="temDono"
-                     checked={form.temDono}
-                     onChange={handleChange}
-                  />
-                  Este pet tem dono
-               </label>
-
-               {form.temDono && (
-                  <div className="campo">
-                     <label htmlFor="nomeDono">Nome do dono</label>
-                     <input
-                        id="nomeDono"
-                        name="nomeDono"
-                        type="text"
-                        value={form.nomeDono}
-                        onChange={handleChange}
-                     />
-                  </div>
-               )}
-
                <div className="campo">
                   <label htmlFor="fotos">
-                     Fotos (até {fotos_max}, JPG, PNG ou WEBP, {tamanho_max} MB cada)
+                     Fotos (até {fotos_max}, JPG, PNG ou WEBP, {tamanho_max} MB
+                     cada)
                   </label>
                   <input
                      id="fotos"

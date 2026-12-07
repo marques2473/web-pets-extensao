@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { getUser } from "../servico/getSessionServico";
 import "../styles/Header.css";
@@ -9,6 +9,7 @@ import postLogOut from "../servico/postLogOut";
 function Header() {
    const [botaoCarregando, setBotaoCarregando] = useState(false);
    const navigate = useNavigate();
+   const location = useLocation();
    const [loggedIn, setLoggedIn] = useState(false);
 
    useEffect(() => {
@@ -23,6 +24,10 @@ function Header() {
       setUsuario();
    }, []);
 
+   const handleRegAnimal = () => {
+      if (botaoCarregando) return;
+      navigate("/cadastroPet");
+   };
    const handleLogin = () => {
       if (botaoCarregando) return;
       navigate("/login");
@@ -54,32 +59,40 @@ function Header() {
          >
             <h1>Pets-Web</h1>
          </Link>
+
          <p id="search">Search Fica Aqui, placeholder</p>
+
+         {location.pathname != "/cadastroPet" && (
+            <div id="regAnimal" onClick={() => handleRegAnimal()}>
+               <p>Registrar Animal</p>
+            </div>
+         )}
+
          <PfpDropDown>
             <DropDownItem
                className={loggedIn ? "ddElement" : "displayHide"}
                onClick={handlePerfil}
             >
-               <h2>Meu Perfil</h2>
+               <h3>Meu Perfil</h3>
             </DropDownItem>
             <DropDownItem
                className={loggedIn ? "displayHide" : "ddElement"}
                onClick={handleLogin}
             >
-               <h2>Login</h2>
+               <h3>Login</h3>
             </DropDownItem>
             <DropDownItem
                className={loggedIn ? "displayHide" : "ddElement"}
                onClick={handleCadastro}
             >
-               <h2>Cadastrar</h2>
+               <h3>Cadastrar</h3>
             </DropDownItem>
             <DropDownItem
                className={loggedIn ? "ddElement" : "displayHide"}
                onClick={handleLogOut}
                // id={botaoCarregando ? "botaoCarregando" : ""}
             >
-               <h2 style={{ color: "#f00" }}>Log Out</h2>
+               <h3 style={{ color: "#f00" }}>Log Out</h3>
             </DropDownItem>
          </PfpDropDown>
       </div>

@@ -14,11 +14,13 @@
    --code-bg: #f4f3ec;
    --accent: #aa3bff;
    --accent-bg: rgba(170, 59, 255, 0.1);
-   --accent-bg-static: rgb(246, 235, 255); 
+   --accent-bg-static: rgb(246, 235, 255);
    --accent-border: rgba(170, 59, 255, 0.5);
    --social-bg: rgba(243, 243, 243, 0.5);
    --shadow:
       rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+   --header-item-height: 2.5rem;
 
    --font: Inter, system-ui, "Segoe UI", Roboto, sans-serif;
    --heading: system-ui, "Segoe UI", Roboto, sans-serif;
@@ -41,7 +43,8 @@
 
 @media (prefers-color-scheme: dark) {
    :root {
-      --text: #9ca3af;
+      /* --text: #9ca3af; */
+      --text: hsl(218, 11%, 65%);
       --text-h: #f3f4f6;
       --bg: #16171d;
       --border: #2e303a;

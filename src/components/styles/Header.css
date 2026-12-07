@@ -5,7 +5,7 @@
    position: sticky;
    z-index: 10;
 
-   background-color: var(--accent-bg-static);
+   background-color: var(--drop-down-bg);
    border-bottom: 1px solid var(--border);
 
    padding: 0 1rem 0 1rem;
@@ -43,10 +43,12 @@
       }
    }
 
-   #placeholderPfp {
+   #icon {
       display: flex;
       height: 100%;
       width: 100%;
+      /* border-radius: 50%; */
+      /* background-color: blue; */
    }
 }
 
@@ -54,13 +56,90 @@
    display: flex;
    flex-grow: 1;
 
+   height: var(--header-item-height);
+
    background-color: var(--bg);
    border-radius: 64px;
+   gap: 0.5rem;
 
-   padding: 0.5rem 1rem 0.5rem 1rem;
+   /* padding: 0.5rem 1rem 0.5rem 1rem; */
+   outline: 1px solid var(--border);
+
+   p {
+      align-self: center;
+   }
 
    &:active {
       outline: 2px solid var(--accent-border);
+   }
+}
+
+#filtro {
+   position: relative;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+
+   height: var(--header-item-height);
+   aspect-ratio: 1/1;
+   border-radius: 50%;
+
+   color: var(--text);
+   /* background-color: var(--bg); */
+   /* outline: 1px solid var(--border); */
+   cursor: pointer;
+
+   &:active {
+      /* outline: 1px solid var(--accent); */
+      color: var(--accent)
+   }
+}
+
+#drop-down-button {
+   position: relative;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+
+   height: var(--header-item-height);
+   aspect-ratio: 1/1;
+   border-radius: 64px;
+
+   color: var(--text);
+   background-color: var(--bg);
+   outline: 2px solid var(--border);
+   cursor: pointer;
+
+   &:active {
+      outline: 2px solid var(--accent);
+   }
+
+   img {
+      height: var(--header-item-height);
+      border-radius: 50%;
+   }
+}
+
+#drop-down-box {
+   display: flex;
+   flex-direction: column;
+
+   position: absolute;
+   top: 90%;
+   right: 1.5rem;
+
+   min-height: 0.5rem;
+   height: fit-content;
+   padding: 0.5rem 0 0.5rem 0;
+
+   border-radius: 1rem;
+   outline: 2px solid var(--accent-border);
+   /* background-color: hsla(274, 100%, 75%, 0.35); */
+   background-color: var(--drop-down-bg);
+   box-shadow: 0 4px 1rem rgba(0, 0, 0, 0.1);
+
+   & {
+      cursor: pointer;
    }
 }
 
@@ -82,57 +161,4 @@
 
 .displayHide {
    display: none;
-}
-
-#pfpDropDown {
-   display: flex;
-   flex-direction: column;
-
-   position: absolute;
-   top: 90%;
-   right: 1.5rem;
-
-   min-height: 0.5rem;
-   height: fit-content;
-   padding: 0.5rem 0 0.5rem 0;
-
-   border-radius: 1rem;
-   outline: 2px solid var(--accent-border);
-   background-color: hsla(274, 100%, 75%, 0.35);
-   box-shadow: 0 4px 1rem rgba(0, 0, 0, 0.1);
-
-   & {
-      cursor: pointer;
-   }
-}
-
-#pfpButton {
-   border: 0;
-   background-color: rgba(0, 0, 0, 0);
-}
-
-#headerPfp {
-   height: var(--header-item-height);
-   aspect-ratio: 1/1;
-
-   display: flex;
-   align-items: center;
-   justify-content: center;
-
-   position: relative;
-
-   color: var(--text);
-   background-color: var(--bg);
-   outline: 2px solid var(--border);
-   border-radius: 64px;
-   cursor: pointer;
-
-   &:active {
-      outline: 2px solid var(--accent);
-   }
-
-   img {
-      height: var(--header-item-height);
-      border-radius: 50%;
-   }
 }

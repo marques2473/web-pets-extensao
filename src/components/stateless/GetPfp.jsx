@@ -6,7 +6,7 @@ function Foto({ foto }) {
    } else
       return (
          <div className="img">
-            <UserRound id="placeholderPfp" />
+            <UserRound id="icon" />
          </div>
       );
 }

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { getToken, getUser } from "../servico/getSessionServico";
-import Foto from "../stateless/GetFotoPerfil";
+import Foto from "../stateless/GetPfp";
 
 function PfpDropDown(props) {
    const [avatarUrl, setAvatarUrl] = useState(localStorage.getItem("pfp"));
@@ -36,7 +36,6 @@ function PfpDropDown(props) {
    }, [pathname, props.loggedIn]);
 
    function handleClick() {
-      // getAvatar();
       if (display == "none") {
          setDisplay("block");
       } else {
@@ -45,9 +44,9 @@ function PfpDropDown(props) {
    }
 
    return (
-      <div id="pfpButton">
+      <div>
          <div
-            id="headerPfp"
+            id="drop-down-button"
             onClick={() => handleClick()}
             style={
                display == "block"
@@ -57,7 +56,7 @@ function PfpDropDown(props) {
          >
             <Foto foto={avatarUrl} />
          </div>
-         <div id={display != "none" ? "pfpDropDown" : ""}>
+         <div id={display != "none" ? "drop-down-box" : ""}>
             <div style={{ display: display }}>{props.children}</div>
          </div>
       </div>

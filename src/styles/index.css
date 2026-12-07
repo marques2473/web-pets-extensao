@@ -16,6 +16,7 @@
    --accent: #aa3bff;
    --accent-bg: rgba(170, 59, 255, 0.1);
    --accent-bg-static: rgb(246, 235, 255);
+   --drop-down-bg: rgba(246, 235, 255, 0.8);
    --accent-border: rgba(170, 59, 255, 0.5);
    --social-bg: rgba(243, 243, 243, 0.5);
    --shadow:
@@ -52,7 +53,7 @@
       --code-bg: #1f2028;
       --accent: #c084fc;
       --accent-bg: rgba(192, 132, 252, 0.15);
-      --accent-bg-static: rgb(48, 40, 63);
+      --accent-bg-static: rgba(48, 40, 63);
       --accent-border: rgba(192, 132, 252, 0.5);
       --social-bg: rgba(47, 48, 58, 0.5);
       --shadow:

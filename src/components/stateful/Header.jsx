@@ -2,9 +2,10 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { getUser } from "../servico/getSessionServico";
 import "../styles/Header.css";
-import PfpDropDown from "./PerfilDropDown";
+import PfpDropDown from "./HeaderDropDown";
 import DropDownItem from "../stateless/HeaderDropDownItem";
 import postLogOut from "../servico/postLogOut";
+import Filtro from "./HeaderFiltro";
 
 function Header() {
    const [botaoCarregando, setBotaoCarregando] = useState(false);
@@ -61,7 +62,17 @@ function Header() {
             <h1>Pets-Web</h1>
          </Link>
 
-         <p id="search">Search Fica Aqui, placeholder</p>
+         <div id="search">
+            <Filtro>
+               <DropDownItem className="ddElement">
+                  <h3>Item 1</h3>
+               </DropDownItem>
+               <DropDownItem className="ddElement">
+                  <h3>Item 2</h3>
+               </DropDownItem>
+            </Filtro>
+            <p>Search Fica Aqui, placeholder</p>
+         </div>
 
          {location.pathname != "/cadastroPet" && (
             <div id="regAnimal" onClick={() => handleRegAnimal()}>
@@ -91,7 +102,6 @@ function Header() {
             <DropDownItem
                className={loggedIn ? "ddElement" : "displayHide"}
                onClick={handleLogOut}
-               // id={botaoCarregando ? "botaoCarregando" : ""}
             >
                <h3 style={{ color: "#f00" }}>Log Out</h3>
             </DropDownItem>

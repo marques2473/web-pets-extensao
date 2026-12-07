@@ -4,6 +4,7 @@ import Header from "./components/stateful/Header";
 import { criarPost, especies } from "./components/servico/petsService";
 import "./styles/Login.css";
 import "./styles/CadastroPet.css";
+import BackButton from "./components/stateless/BackButton";
 
 const fotos_max = 5;
 const tamanho_max = 5; //5 mB
@@ -56,9 +57,7 @@ function CadastroPet() {
       const total = [...fotos, ...validas].slice(0, fotos_max);
 
       if (validas.length < escolhidas.length) {
-         setErro(
-            `Apenas fotos JPG, PNG e WEBP de até ${tamanho_max} MB`,
-         );
+         setErro(`Apenas fotos JPG, PNG e WEBP de até ${tamanho_max} MB`);
       } else if (fotos.length + validas.length > fotos_max) {
          setErro(`Só pode enviar no máximo ${fotos_max} fotos`);
       } else {
@@ -98,6 +97,7 @@ function CadastroPet() {
       <>
          <Header />
          <div id="body" className="pet-page">
+            <BackButton />
             <h1>Cadastrar pet</h1>
 
             {erro && (
@@ -190,7 +190,9 @@ function CadastroPet() {
                            Selecione
                         </option>
                         <option value="perdido">Perdi meu pet</option>
-                        <option value="encontrado">Encontrei o pet de alguém</option>
+                        <option value="encontrado">
+                           Encontrei o pet de alguém
+                        </option>
                         <option value="adocao">Disponível para adoção</option>
                      </select>
                   </div>

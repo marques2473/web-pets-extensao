@@ -2,6 +2,7 @@ import Header from "./components/stateful/Header";
 import "./styles/Login.css";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import BackButton from "./components/stateless/BackButton";
 
 function Cadastro() {
    const [botaoCarregando, setBotaoCarregando] = useState(false);
@@ -52,13 +53,16 @@ function Cadastro() {
    const handleCadastroButton = () => {
       setBotaoCarregando(true);
       handleCadastro();
-   }
+   };
 
    return (
       <>
          <Header />
          <div id="body">
+            <BackButton />
+
             <h1>Fazer Cadastro</h1>
+
             <form action={handleCadastroButton}>
                <input
                   type="username"

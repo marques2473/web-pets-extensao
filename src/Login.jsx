@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import Header from "./components/stateful/Header";
 import "./styles/Login.css";
+import BackButton from "./components/stateless/BackButton";
 
 function Login() {
    const [botaoCarregando, setBotaoCarregando] = useState(false);
@@ -60,7 +61,10 @@ function Login() {
       <>
          <Header />
          <div id="body">
+            <BackButton />
+
             <h1>Fazer Login</h1>
+
             <form action={handleLoginButton}>
                <input
                   id="email"

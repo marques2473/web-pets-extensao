@@ -6,8 +6,7 @@ import Header from "./components/stateful/Header";
 import EditarFoto from "./components/stateless/PerfilEditarFoto";
 import Foto from "./components/stateless/GetFotoPerfil";
 import ListaPets from "./components/stateful/Lista";
-
-const serverURL = "http://127.0.0.1:3000";
+import BackButton from "./components/stateless/BackButton";
 
 function PerfilUsuario() {
    const [user, setUser] = useState(null);
@@ -26,15 +25,12 @@ function PerfilUsuario() {
    useEffect(() => {
       async function carregarPag() {
          const usuario = await getUser();
-
          if (!usuario) {
             navigate("/");
             return;
          }
-
          setUser(usuario);
          setUsername(usuario.user_metadata?.username ?? "Usuário");
-
          try {
             const token = await getToken();
             if (!token) return;
@@ -112,6 +108,7 @@ function PerfilUsuario() {
          />
 
          <div className="pagina-perfil">
+            <BackButton />
             <div className="perfil-usuario">
                <div className="foto-perfil-container">
                   {/* default pro icon de perfil qnd n tiver foto */}

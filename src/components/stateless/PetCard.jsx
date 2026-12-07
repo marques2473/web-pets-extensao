@@ -15,7 +15,12 @@ function nomeDaEspecie(pet) {
 function PetCard({ pet }) {
    const navigate = useNavigate();
    return (
-      <div id="pet-card-container" onClick={() => {navigate("/telaPost")}}>
+      <div
+         id="pet-card-container"
+         onClick={() => {
+            navigate("/telaPost", { state: { pet: pet } });
+         }}
+      >
          <article className="pet-card">
             {pet.fotos != null && pet.fotos.length > 0 && (
                <div className="pet-fotos">

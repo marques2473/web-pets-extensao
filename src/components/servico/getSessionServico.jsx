@@ -59,7 +59,7 @@ const getSession = async () => {
 
       const session = data.data.session;
 
-      console.log(session);
+      // console.log(session);
       console.log(data.message);
       return session;
    } catch (error) {

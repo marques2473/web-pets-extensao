@@ -14,13 +14,13 @@ const foto_valida = ["image/jpeg", "image/png", "image/webp"];
 // stripped before sending.
 const categorias = {
    situacao: "encontrado",
-   temNome: false,        // UI only — not sent to backend
+   temNome: false,
    nome: "",
    especie: "",
-   especie_outra: "",     // was: especieOutra
+   especie_outra: "", // trocado de especieOutra pra especie_outra pra seguir a padronização de nome de tabela
    descricao: "",
-   tem_dono: false,       // was: temDono
-   nome_dono: "",         // was: nomeDono
+   tem_dono: false, // trocado tb
+   nome_dono: "", // trocado tb
 };
 
 function CadastroPet() {
@@ -57,10 +57,10 @@ function CadastroPet() {
 
       if (validas.length < escolhidas.length) {
          setErro(
-            `Só são aceitas fotos JPG, PNG ou WEBP de até ${tamanho_max} MB.`,
+            `Apenas fotos JPG, PNG e WEBP de até ${tamanho_max} MB`,
          );
       } else if (fotos.length + validas.length > fotos_max) {
-         setErro(`Você pode enviar no máximo ${fotos_max} fotos.`);
+         setErro(`Só pode enviar no máximo ${fotos_max} fotos`);
       } else {
          setErro("");
       }
@@ -77,14 +77,14 @@ function CadastroPet() {
       setErro("");
 
       try {
-         // UI-only fields are dropped.
-         // Nullable columns are nulled when the user did not fill them,
-         // otherwise the backend sends "" which violates the CHECK
-         // constraints (nome_dono, especie_outra).
-         const { temNome, ...dados } = form;
-         if (dados.especie !== "outro") dados.especie_outra = null;
-         if (!dados.tem_dono) dados.nome_dono = null;
-         if (!dados.descricao) dados.descricao = null;
+         const dados = { ...form };
+         delete dados.temNome; // serve só pra ui
+         if (dados.especie !== "outro") delete dados.especie_outra;
+         if (!dados.tem_dono) delete dados.nome_dono; // deleta pra chegar "literalmente nulo", pq se chegar "null" dá erro
+         if (!dados.descricao) delete dados.descricao;
+         if (dados.especie === "outro" && !dados.especie_outra?.trim()) {
+            throw new Error("Informe qual é a espécie");
+         }
 
          await criarPost({ dados, fotos });
          navigate("/perfil");
@@ -141,7 +141,9 @@ function CadastroPet() {
                         onChange={handleChange}
                         required
                      >
-                        <option value="" hidden>Selecione</option>
+                        <option value="" hidden>
+                           Selecione
+                        </option>
                         {especies.map((e) => (
                            <option key={e.valor} value={e.valor}>
                               {e.rotulo}
@@ -154,7 +156,7 @@ function CadastroPet() {
                <label className="check">
                   <input
                      type="checkbox"
-                     name="tem_dono"                // was: temDono
+                     name="tem_dono"
                      checked={form.tem_dono}
                      onChange={handleChange}
                   />
@@ -167,7 +169,7 @@ function CadastroPet() {
                         <label htmlFor="nome_dono">Nome do dono</label>
                         <input
                            id="nome_dono"
-                           name="nome_dono"          // was: nomeDono
+                           name="nome_dono"
                            type="text"
                            value={form.nome_dono}
                            onChange={handleChange}
@@ -184,7 +186,9 @@ function CadastroPet() {
                         onChange={handleChange}
                         required
                      >
-                        <option value="" hidden>Selecione</option>
+                        <option value="" hidden>
+                           Selecione
+                        </option>
                         <option value="encontrado">Encontrei um pet</option>
                         <option value="adocao">Disponível para adoção</option>
                      </select>
@@ -196,7 +200,7 @@ function CadastroPet() {
                      <label htmlFor="especie_outra">Qual espécie?</label>
                      <input
                         id="especie_outra"
-                        name="especie_outra"         // was: especieOutra
+                        name="especie_outra"
                         type="text"
                         value={form.especie_outra}
                         onChange={handleChange}

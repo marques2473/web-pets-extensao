@@ -1,31 +1,92 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { getUser, getUsername } from "./components/servico/getSessionServico";
+import { getUser, getToken } from "./components/servico/getSessionServico";
 import "./styles/Perfil.css";
-import fotoPerfil from "./assets/fotoPerfil.jpg";
 import Header from "./components/stateless/Header";
 import EditarFoto from "./components/stateless/PerfilEditarFoto";
 import Foto from "./components/stateless/PerfilGetFoto";
 
+const serverURL = "http://127.0.0.1:3000";
+
 function PerfilUsuario() {
-   const [user, setUser] = useState("");
+   const [user, setUser] = useState(null);
    const [username, setUsername] = useState("Usuário");
+   const [avatarUrl, setAvatarUrl] = useState(null);
    const [editandoPerfil, setEditandoPerfil] = useState(false);
    const [btnEditarPerfilStr, setBtnEditarPerfilStr] =
       useState("Editar Perfil");
+
+   const [enviandoFoto, setEnviandoFoto] = useState(false);
+   const [erro, setErro] = useState("");
+   const inputFotoRef = useRef(null);
+
    const navigate = useNavigate();
 
-   // get usuario e salvar
    useEffect(() => {
-      async function setUsuario() {
+      async function carregarPag() {
          const usuario = await getUser();
-         console.log(usuario);
-         if (usuario == null) navigate("/");
-         setUsername(usuario.user_metadata.username); // salva username q tá nos metadados
+
+         if (!usuario) {
+            navigate("/");
+            return;
+         }
+
          setUser(usuario);
+         setUsername(usuario.user_metadata?.username ?? "Usuário");
+
+         try {
+            const token = await getToken();
+            if (!token) return;
+            const resp = await fetch(`http://127.0.0.1:3000/perfil`, {
+               headers: { Authorization: `Bearer ${token}` },
+            });
+            if (!resp.ok) return;
+            const data = await resp.json();
+            if (data.avatarUrl) setAvatarUrl(data.avatarUrl);
+         } catch (e) {
+            console.log("erro ao buscar perfil", e);
+         }
       }
-      setUsuario();
-   }, []);
+      carregarPag();
+   }, [navigate]);
+
+   async function enviarFoto(file) {
+      setErro("");
+      setEnviandoFoto(true);
+      try {
+         const token = await getToken();
+         if (!token) throw new Error("Sessão expirada. Faça login novamente.");
+
+         const corpo = new FormData();
+         corpo.append("foto", file);
+
+         const resp = await fetch(`http://127.0.0.1:3000/perfil/uploadFoto`, {
+            method: "POST",
+            headers: { Authorization: `Bearer ${token}` },
+            body: corpo,
+         });
+
+         const data = await resp.json().catch(() => ({}));
+         if (!resp.ok) throw new Error(data.error || "Erro ao enviar foto.");
+
+         setAvatarUrl(data.avatarUrl);
+      } catch (e) {
+         setErro(e.message);
+      } finally {
+         setEnviandoFoto(false);
+      }
+   }
+
+   function handleArquivoChange(event) {
+      const file = event.target.files?.[0];
+      event.target.value = "";
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+         setErro("Envie um arquivo de imagem.");
+         return;
+      }
+      enviarFoto(file);
+   }
 
    const handleEditProfile = () => {
       if (!editandoPerfil) {
@@ -37,81 +98,45 @@ function PerfilUsuario() {
       }
    };
 
-   const petPost = [
-      {
-         id: 1,
-         nome: "Cachorro",
-         descricao: "Cachorro encontrado no parque",
-         data: "2023-10-01",
-         imagem:
-            "https://images.unsplash.com/photo-1587300005605-6ee1c2a8b425?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
-      },
-      {
-         id: 2,
-         nome: "Gato",
-         descricao: "Gato encontrado em rua",
-         data: "2023-10-02",
-         imagem:
-            "https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
-      },
-      {
-         id: 3,
-         nome: "Coelho",
-         descricao: "Coelho encontrado em jardim",
-         data: "2023-10-03",
-         imagem:
-            "https://images.unsplash.com/photo-1617196038821-5c9d1c5e4f1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
-      },
-   ];
-
    return (
       <>
          <Header />
+
+         <input
+            ref={inputFotoRef}
+            type="file"
+            accept="image/*"
+            style={{ display: "none" }}
+            onChange={handleArquivoChange}
+         />
+
          <div className="pagina-perfil">
             <div className="perfil-usuario">
                <div className="foto-perfil-container">
-                  {/* quando tiver "user.foto" ele mostra ela, se não tiver mostra o ícone de perfil */}
-                  <Foto foto={user.foto} />
+                  {/* default pro icon de perfil qnd n tiver foto */}
+                  <Foto foto={avatarUrl} />
                   <EditarFoto
                      editando={editandoPerfil}
                      onClick={() => {
-                        // código pra alterar foto de perfil no back
-                        window.alert("editando foto"); // alert pra testar se dá pra clicar
+                        if (enviandoFoto) return;
+                        inputFotoRef.current?.click();
                      }}
                   />
                </div>
                <h2>{username}</h2>
-               <p>{user.email}</p>
+               <p>{user?.email}</p>
                <button
                   className={editandoPerfil ? "btnEditando" : ""}
                   onClick={handleEditProfile}
                >
                   {btnEditarPerfilStr}
                </button>
+               {enviandoFoto && <p>Enviando foto…</p>}
+               {erro && <p className="aviso aviso-erro">{erro}</p>}
             </div>
 
             <main className="pet-posts">
                <h2 className="titulo-secao">Animais Registrados</h2>
-               <div className="pet-grid">
-                  {petPost.map((pet) => (
-                     <div key={pet.id} className="pet-card">
-                        <img src={pet.imagem} alt={pet.nome} />
-                        <h3>{pet.nome}</h3>
-                        <p>{pet.descricao}</p>
-                        <span className="data">Encontrado em: {pet.data}</span>
-                     </div>
-                  ))}
-                  {/* adicionar novo post vai ser removido pq o header tem uma função assim */}
-                  <div
-                     className="pet-card add-post-card"
-                     onClick={() =>
-                        alert("Você clicou para adicionar um novo post.")
-                     }
-                  >
-                     <span className="add-post-icon">+</span>
-                     <p>Adicionar Novo Post</p>
-                  </div>
-               </div>
             </main>
          </div>
       </>

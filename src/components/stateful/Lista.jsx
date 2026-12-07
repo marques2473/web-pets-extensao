@@ -31,7 +31,7 @@ function ListaPets({ MeusPets = false, temDono }) {
    }, [MeusPets, temDono]);
 
    if (erro) return <p className="lista-vazia">{erro}</p>;
-   if (pets === null) return <p className="lista-vazia">Carregando...</p>;
+   if (pets === null) return <p className="lista-vazia"></p>;
 
    if (pets.length === 0) {
       return (

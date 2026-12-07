@@ -133,7 +133,15 @@
          }
       }
    }
+}
 
+.titulo-secao {
+   font-size: 24px;
+   color: var(--text);
+   margin: 1rem 0 1.5rem 0;
+}
+
+/* 
    .pet-posts {
       width: 100%;
       max-width: 1000px;
@@ -141,13 +149,8 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-   }
-   .titulo-secao {
-      font-size: 24px;
-      color: var(--text);
-      margin: 1rem 0 1.5rem 0;
-   }
-   .pet-grid {
+   } 
+       .pet-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 1rem;
@@ -230,4 +233,4 @@
       color: #999;
       margin-bottom: 10px;
    }
-}
+} */

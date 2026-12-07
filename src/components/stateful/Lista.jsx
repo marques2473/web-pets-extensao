@@ -15,7 +15,7 @@ function nomeDaEspecie(pet) {
    );
 }
 
-function ListaPets({ MeusPets = false, temDono, busca = "" }) {
+function ListaPets({ MeusPets = false, temDono, busca = "", filtro }) {
    const [pets, setPets] = useState(null); // null = carregando
    const [erro, setErro] = useState("");
 
@@ -51,26 +51,54 @@ function ListaPets({ MeusPets = false, temDono, busca = "" }) {
 
    const termo = busca.trim().toLowerCase();
 
-   const filtrados =
-      termo === ""
-         ? pets
-         : pets.filter((pet) => {
-              const campos = [
-                 pet.nome,
-                 pet.descricao,
-                 pet.especie_outra,
-                 pet.nome_dono,
-                 nomeDaEspecie(pet),
-              ];
-              return campos.some((c) =>
-                 (c ?? "").toString().toLowerCase().includes(termo),
-              );
-           });
+   let filtrados = pets;
+
+   // pesquisa (filtro) por texto
+   if (termo !== "") {
+      filtrados = filtrados.filter((pet) => {
+         const campos = [
+            pet.nome,
+            pet.descricao,
+            pet.especie_outra,
+            pet.nome_dono,
+            nomeDaEspecie(pet),
+         ];
+         return campos.some((c) =>
+            (c ?? "").toString().toLowerCase().includes(termo),
+         );
+      });
+   }
+
+   // filtros por atributos
+   if (filtro) {
+      filtrados = filtrados.filter(
+         (pet) => filtro.situacoes?.[pet.situacao] ?? false,
+      );
+
+      filtrados = filtrados.filter((pet) =>
+         pet.tem_dono ? filtro.comDono : filtro.semDono,
+      );
+
+      if (filtro.ordem === "asc") {
+         filtrados = [...filtrados].sort((a, b) =>
+            (a.nome ?? "").localeCompare(b.nome ?? "", "pt-BR", {
+               sensitivity: "base",
+            }),
+         );
+      } else if (filtro.ordem === "desc") {
+         filtrados = [...filtrados].sort((a, b) =>
+            (b.nome ?? "").localeCompare(a.nome ?? "", "pt-BR", {
+               sensitivity: "base",
+            }),
+         );
+      }
+   }
 
    if (filtrados.length === 0) {
-      return (
-         <p className="lista-vazia">Nenhum pet encontrado para "{busca}".</p>
-      );
+      const msg = busca.trim()
+         ? `Nenhum pet encontrado para "${busca}".`
+         : "Nenhum pet corresponde aos filtros selecionados.";
+      return <p className="lista-vazia">{msg}</p>;
    }
 
    return (

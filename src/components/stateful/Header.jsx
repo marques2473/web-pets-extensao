@@ -1,14 +1,31 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { getUser } from "../servico/getSessionServico";
-import { Search } from "lucide-react";
 import "../styles/Header.css";
 import PfpDropDown from "./HeaderDropDown";
 import DropDownItem from "../stateless/HeaderDropDownItem";
 import postLogOut from "../servico/postLogOut";
 import Filtro from "./HeaderFiltro";
+import { Search } from "lucide-react";
 
-function Header({ onBuscar = () => {} }) {
+const SITUACOES_FILTRO = [
+   { valor: "perdido", rotulo: "Perdido" },
+   { valor: "encontrado", rotulo: "Encontrado" },
+   { valor: "adocao", rotulo: "Para adoção" },
+];
+
+const FILTRO_PADRAO = {
+   ordem: null,
+   situacoes: { perdido: true, encontrado: true, adocao: true },
+   comDono: true,
+   semDono: true,
+};
+
+function Header({
+   onBuscar = () => {},
+   filtro = FILTRO_PADRAO,
+   setFiltro = () => {},
+}) {
    const [botaoCarregando, setBotaoCarregando] = useState(false);
    const [textoBusca, setTextoBusca] = useState("");
    const navigate = useNavigate();
@@ -59,6 +76,29 @@ function Header({ onBuscar = () => {} }) {
       onBuscar(textoBusca.trim());
    };
 
+   // --- filtros ---
+   function toggleOrdem(novaOrdem) {
+      setFiltro((f) => ({
+         ...f,
+         ordem: f.ordem === novaOrdem ? null : novaOrdem,
+      }));
+   }
+
+   function toggleSituacao(valor) {
+      setFiltro((f) => ({
+         ...f,
+         situacoes: { ...f.situacoes, [valor]: !f.situacoes[valor] },
+      }));
+   }
+
+   function toggleComDono() {
+      setFiltro((f) => ({ ...f, comDono: !f.comDono }));
+   }
+
+   function toggleSemDono() {
+      setFiltro((f) => ({ ...f, semDono: !f.semDono }));
+   }
+
    return (
       <div id="header">
          <Link
@@ -70,12 +110,59 @@ function Header({ onBuscar = () => {} }) {
 
          <div id="search">
             <Filtro>
-               <DropDownItem className="ddElement">
-                  <h3>Item 1 filtro</h3>
-               </DropDownItem>
-               <DropDownItem className="ddElement">
-                  <h3>Item 2 filtro</h3>
-               </DropDownItem>
+               <div className="filtro-grupo">
+                  <p>Ordenar por nome</p>
+                  <label>
+                     <input
+                        type="checkbox"
+                        checked={filtro.ordem === "asc"}
+                        onChange={() => toggleOrdem("asc")}
+                     />
+                     A - Z
+                  </label>
+                  <label>
+                     <input
+                        type="checkbox"
+                        checked={filtro.ordem === "desc"}
+                        onChange={() => toggleOrdem("desc")}
+                     />
+                     Z - A
+                  </label>
+               </div>
+
+               <div className="filtro-grupo">
+                  <p>Situação</p>
+                  {SITUACOES_FILTRO.map((s) => (
+                     <label key={s.valor}>
+                        <input
+                           type="checkbox"
+                           checked={!!filtro.situacoes[s.valor]}
+                           onChange={() => toggleSituacao(s.valor)}
+                        />
+                        {s.rotulo}
+                     </label>
+                  ))}
+               </div>
+
+               <div className="filtro-grupo">
+                  <p>Dono</p>
+                  <label>
+                     <input
+                        type="checkbox"
+                        checked={filtro.comDono}
+                        onChange={toggleComDono}
+                     />
+                     Com dono
+                  </label>
+                  <label>
+                     <input
+                        type="checkbox"
+                        checked={filtro.semDono}
+                        onChange={toggleSemDono}
+                     />
+                     Sem dono
+                  </label>
+               </div>
             </Filtro>
             <input
                id="search-input"

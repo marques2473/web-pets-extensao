@@ -83,6 +83,12 @@
          opacity: 0.55;
       }
    }
+
+   #drop-down-box {
+      top: 105%;
+      left: 1rem;
+      width: max-content;
+   }
 }
 
 #filtro {
@@ -103,6 +109,28 @@
    &:active {
       /* outline: 1px solid var(--accent); */
       color: var(--accent);
+   }
+}
+
+.filtro-grupo {
+   display: flex;
+   flex-direction: column;
+
+   padding: 0rem 1.5rem 0.5rem 1.5rem;
+
+   cursor: auto;
+
+   color: var(--text-h);
+
+   label {
+      cursor: pointer;
+   }
+
+   input[type="checkbox"], input[type="radio"] {
+      scale: 1;
+      margin-right: 0.5rem;
+      /* accent-color: var(--accent); */
+      cursor: pointer;
    }
 }
 

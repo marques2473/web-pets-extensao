@@ -1,0 +1,97 @@
+.chats-botao {
+   display: flex;
+   position: fixed;
+   flex-direction: column;
+   align-items: center;
+   justify-content: flex-start;
+   z-index: 1;
+
+   width: 19rem;
+   height: 5rem;
+
+   bottom: 0;
+   right: 10rem;
+
+   border-radius: 32px 32px 0 0;
+   background-color: var(--accent-bg-static);
+
+   transition: height 0.15s ease-out;
+
+   .abrir-fechar-chats {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+
+      padding: 0.5rem 2rem 0 2rem;
+      gap: 1rem;
+
+      cursor: pointer;
+
+      /* background-color: blueviolet; */
+
+      h2 {
+         width: max-content;
+      }
+   }
+
+   .item {
+      cursor: pointer;
+      display: flex;
+      /* flex-grow: 1; */
+
+      padding: 0.5rem;
+      gap: 1rem;
+
+      height: 4rem;
+      width: 90%;
+
+      /* background-color: blue; */
+
+      img {
+         height: 4rem;
+         width: 4rem;
+
+         border-radius: 8px;
+      }
+
+      .item-texto {
+         display: flex;
+         flex-direction: column;
+         justify-content: flex-start;
+         align-items: flex-start;
+
+         height: 4rem;
+         width: 100%;
+
+         /* background-color: red; */
+
+         & * {
+            margin: 0;
+         }
+
+         #cima {
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+            #cima-nome {
+               display: flex;
+               margin: 0;
+               gap: 4px;
+
+               /* color: var(--text-h); */
+               color: var(--text-h);
+            }
+         }
+         #chat-body {
+            font-size: 16px;
+            line-height: 1.25;
+         }
+      }
+   }
+}
+
+.aberto {
+   height: 12rem;
+   outline: 1px solid var(--accent-border);
+   box-shadow: 0 1rem 1rem black;
+}

@@ -1,12 +1,10 @@
 import { UserRound } from "lucide-react";
-import Header from "./components/stateful/Header";
 import BackButton from "./components/stateless/BackButton";
 import "./styles/ChatStub.css";
 
-function ChatStub() {
+function ChatExemplo() {
    return (
       <>
-         <Header />
          <div id="chat-stub-principal">
             <BackButton />
             <div className="chat-stub-principal">
@@ -14,24 +12,23 @@ function ChatStub() {
                   <div className="pfp">
                      <UserRound size="1.75rem" />
                   </div>
-                  <span className="chat-name">FulanoDeTal</span>
+                  <span className="chat-name">Fulano123</span>
                </div>
 
                <div className="messages">
-                  <div className="msg them">
-                     Mensagem 1 exemplo demonstrativo
-                  </div>
-                  <div className="msg me">
+                  <div className="msg eu">Mensagem 1 exemplo demonstrativo</div>
+                  <div className="msg outro">
                      De chat com o usuário que fez o post
                   </div>
-                  <div className="msg them">
+                  <div className="msg eu">
                      Mensagem 3 do exemplo demonstrativo
                   </div>
-                  <div className="msg me">mensagem 4</div>
+                  <div className="msg outro">
+                     Essa é a última mensagem que fulano enviou no chat de vcs
+                  </div>
                </div>
 
                <div className="chat-input">
-                  asdasfas
                   <span>Mensagem...</span>
                   <div className="send">Send</div>
                </div>
@@ -41,4 +38,4 @@ function ChatStub() {
    );
 }
 
-export default ChatStub;
+export default ChatExemplo;

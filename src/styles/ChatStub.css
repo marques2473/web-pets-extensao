@@ -54,14 +54,14 @@
       line-height: 1.35;
    }
 
-   .msg.them {
+   .msg.outro {
       align-self: flex-start;
       background: var(--accent-bg);
       color: var(--text-h);
       border-bottom-left-radius: 0.25rem;
    }
 
-   .msg.me {
+   .msg.eu {
       align-self: flex-end;
       background: var(--accent);
       color: #fff;

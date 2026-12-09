@@ -33,7 +33,8 @@ function PfpDropDown(props) {
 
    useEffect(() => {
       getAvatar();
-   }, [pathname, props.loggedIn]);
+      // }, [pathname, props.loggedIn]); // teste
+   }, [props.loggedIn]);
 
    function handleClick() {
       if (display == "none") {
@@ -57,7 +58,9 @@ function PfpDropDown(props) {
             <Foto foto={avatarUrl} />
          </div>
          <div id={display != "none" ? "drop-down-box" : ""}>
-            <div style={{ display: display }}>{props.children}</div>
+            <div style={{ display: display }} onClick={() => handleClick()}>
+               {props.children}
+            </div>
          </div>
       </div>
    );

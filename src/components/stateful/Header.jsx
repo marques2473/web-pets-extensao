@@ -3,7 +3,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { getUser } from "../servico/getSessionServico";
 import "../styles/Header.css";
 import PfpDropDown from "./HeaderDropDown";
-import DropDownItem from "../stateless/HeaderDropDownItem";
+import DropDownItem from "../stateless/DropDownItem";
 import postLogOut from "../servico/postLogOut";
 import Filtro from "./HeaderFiltro";
 import { Search } from "lucide-react";
@@ -22,6 +22,8 @@ const FILTRO_PADRAO = {
 };
 
 function Header({
+   loggedIn,
+   setLoggedIn,
    onBuscar = () => {},
    filtro = FILTRO_PADRAO,
    setFiltro = () => {},
@@ -30,7 +32,6 @@ function Header({
    const [textoBusca, setTextoBusca] = useState("");
    const navigate = useNavigate();
    const location = useLocation();
-   const [loggedIn, setLoggedIn] = useState(false);
 
    useEffect(() => {
       async function setUsuario() {
@@ -76,7 +77,7 @@ function Header({
       onBuscar(textoBusca.trim());
    };
 
-   // --- filtros ---
+   // filtros 
    function toggleOrdem(novaOrdem) {
       setFiltro((f) => ({
          ...f,

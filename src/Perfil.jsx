@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { getUser, getToken } from "./components/servico/getSessionServico";
 import "./styles/Perfil.css";
-import Header from "./components/stateful/Header";
 import EditarFoto from "./components/stateless/PerfilEditarFoto";
 import Foto from "./components/stateless/GetPfp";
 import ListaPets from "./components/stateful/Lista";
@@ -97,8 +96,6 @@ function PerfilUsuario() {
 
    return (
       <>
-         <Header />
-
          <input
             ref={inputFotoRef}
             type="file"

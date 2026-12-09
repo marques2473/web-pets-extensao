@@ -1,10 +1,9 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import Header from "./components/stateful/Header";
 import "./styles/Login.css";
 import BackButton from "./components/stateless/BackButton";
 
-function Login() {
+function Login({ setLoggedIn }) {
    const [botaoCarregando, setBotaoCarregando] = useState(false);
    const [email, setEmail] = useState("");
    const [password, setPassword] = useState("");
@@ -40,6 +39,7 @@ function Login() {
          console.log(JSON.stringify(data.user));
 
          setBotaoCarregando(false);
+         setLoggedIn(true);
          window.alert(data.message);
          navigate("/");
       } catch (err) {
@@ -59,7 +59,6 @@ function Login() {
 
    return (
       <>
-         <Header />
          <div id="body">
             <BackButton />
 

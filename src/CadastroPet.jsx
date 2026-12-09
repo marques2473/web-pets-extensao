@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Header from "./components/stateful/Header";
 import { criarPost, especies } from "./components/servico/petsService";
 import "./styles/Login.css";
 import "./styles/CadastroPet.css";
@@ -95,7 +94,6 @@ function CadastroPet() {
 
    return (
       <>
-         <Header />
          <div id="body" className="pet-page">
             <BackButton />
             <h1>Cadastrar pet</h1>

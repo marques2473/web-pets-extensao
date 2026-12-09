@@ -1,10 +1,9 @@
-import Header from "./components/stateful/Header";
 import "./styles/Login.css";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import BackButton from "./components/stateless/BackButton";
 
-function Cadastro() {
+function Cadastro({ setLoggedIn }) {
    const [botaoCarregando, setBotaoCarregando] = useState(false);
    const [username, setUsername] = useState("");
    const [email, setEmail] = useState("");
@@ -38,6 +37,7 @@ function Cadastro() {
          console.log(JSON.stringify(data.user));
 
          setBotaoCarregando(false);
+         setLoggedIn(true);
          window.alert(data.message);
          navigate("/");
       } catch (err) {
@@ -57,7 +57,6 @@ function Cadastro() {
 
    return (
       <>
-         <Header />
          <div id="body">
             <BackButton />
 

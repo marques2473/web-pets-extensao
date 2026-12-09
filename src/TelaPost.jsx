@@ -1,8 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { especies } from "./components/servico/petsService";
 import { useState } from "react";
-
-import Header from "./components/stateful/Header";
 import BackButton from "./components/stateless/BackButton";
 import "./styles/TelaPost.css";
 import { MessageCircle } from "lucide-react";
@@ -19,7 +17,6 @@ function TelaPost() {
    const [h1, setH1] = useState(pet.nome || nomeDaEspecie(pet));
    return (
       <>
-         <Header />
          <div id="tela-post-container">
             <BackButton />
             <div id="area-foto">
